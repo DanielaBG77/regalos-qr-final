@@ -23,8 +23,8 @@
   button,.btn{font:600 1rem "Nunito Sans",sans-serif;color:#fff;background:transparent;border:2px solid var(--flor);border-radius:999px;padding:12px 26px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 0 18px color-mix(in srgb,var(--flor) 50%,transparent)}
   button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
   #abrir{margin-top:18px}
-  #escena{gap:8px}
-  #ramo{position:relative;height:clamp(110px,20svh,160px);width:min(320px,86%);margin:34px auto 6px;flex:none}
+  #escena{min-height:0;justify-content:flex-start;gap:12px;padding:22px 18px 80px;max-width:640px}
+  #ramo{position:relative;height:clamp(130px,24svh,190px);width:min(320px,86%);margin:34px auto 6px;flex:none}
   .flor{position:absolute;bottom:0;left:var(--x);height:var(--h)}
   .tallo{position:absolute;bottom:0;left:-2px;width:4px;height:100%;background:linear-gradient(#4fbf7d,#1d6b46);transform-origin:bottom;transform:scaleY(0);animation:crece 1.1s var(--d) forwards ease-out}
   .cabeza{position:absolute;top:-30px;left:-30px;width:60px;height:60px;transform:scale(0);animation:abre 1s calc(var(--d) + .9s) forwards cubic-bezier(.3,1.6,.5,1)}
@@ -34,7 +34,9 @@
   @keyframes abre{to{transform:scale(1)}}
   #mensaje{font-size:clamp(1.05rem,4.6vw,1.3rem);min-height:3.1em;margin:0;white-space:pre-line}
   #firma{opacity:0;transition:opacity 1s;margin:0;opacity:.0}
-  #extras{width:100%;opacity:0;transition:opacity 1.2s;display:flex;flex-direction:column;gap:10px;align-items:center}
+  #extras{width:100%;opacity:0;transition:opacity 1.2s;display:flex;flex-direction:column;gap:34px;align-items:stretch;margin-top:10px}
+  #secciones{display:flex;flex-direction:column;gap:34px}
+  h2{font-size:1.4rem;margin:0 0 12px;text-align:left}
   #extras.on{opacity:1}
   #contador{width:100%}
   #cuenta-t{margin:0 0 4px;opacity:.85}
@@ -42,28 +44,25 @@
   .caja{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:6px 2px}
   .caja b{display:block;font:500 1.35rem "Playfair Display",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--centro)}
   .caja span{font-size:.78rem;opacity:.8}
-  #tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-  .tab{padding:6px 14px;font-size:.88rem;box-shadow:none;border-width:1.5px}
-  .tab[aria-selected="true"]{background:var(--flor);color:#1a0f3a}
-  #panel{width:100%;height:clamp(150px,29svh,250px);overflow:auto;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px}
-  .linea{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--flor)}
+  .linea{list-style:none;margin:4px 0 0 6px;padding:0 0 0 14px;border-left:2px solid var(--flor)}
   .linea li{position:relative;padding:0 0 12px 12px}
   .linea li:last-child{padding-bottom:0}
   .linea li::before{content:"";position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--centro);box-shadow:0 0 8px var(--centro)}
   .linea small{display:block;opacity:.7;font-size:.8rem}
-  .fotos{display:flex;gap:10px;overflow-x:auto;height:100%;scroll-snap-type:x mandatory}
-  .fotos figure{flex:0 0 auto;height:100%;margin:0;display:flex;flex-direction:column;scroll-snap-align:center}
-  .fotos img,.fotos video{flex:1;min-height:0;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:#000;cursor:zoom-in}
+  .fotos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+  .fotos figure{flex:0 0 74%;max-width:300px;margin:0;scroll-snap-align:center}
+  .fotos img,.fotos video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#000;display:block;cursor:zoom-in}
   .fotos video{cursor:auto}
-  figcaption{font-size:.8rem;opacity:.8;margin-top:4px;max-width:160px}
-  .cancion{display:flex;gap:12px;align-items:center}
-  .cancion img{width:72px;height:72px;object-fit:cover;border-radius:10px}
+  figcaption{font-size:.9rem;opacity:.8;margin-top:6px}
+  .cancion{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:12px}
+  .cancion img{width:84px;height:84px;object-fit:cover;border-radius:10px}
   .cancion strong{display:block}
   .cancion .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
   .cancion button,.cancion .btn{padding:6px 14px;font-size:.88rem;box-shadow:none}
   audio{width:100%}
-  .carta{background:#fff8ef;color:#3a2a2a;border-radius:8px;padding:16px;white-space:pre-line;font-size:1.02rem;line-height:1.6}
-  .hueco{height:100%;display:grid;place-items:center;text-align:center;opacity:.8;border:2px dashed rgba(255,255,255,.35);border-radius:12px;padding:10px}
+  .carta{background:#fff8ef;color:#3a2a2a;border-radius:8px;padding:24px 22px;white-space:pre-line;font-size:1.12rem;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .hueco{text-align:center;opacity:.85;border:2px dashed rgba(255,255,255,.4);border-radius:14px;padding:28px 16px}
+  #cta{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:3;text-align:center}
   #cta .btn{background:var(--flor);color:#1a0f3a;border-color:var(--flor);box-shadow:0 0 22px color-mix(in srgb,var(--flor) 60%,transparent)}
   #lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
   #lb.on{display:flex}
@@ -90,8 +89,7 @@
       <p id="cuenta-t" class="serif"></p>
       <div id="cajas"></div>
     </div>
-    <div id="tabs" role="tablist"></div>
-    <div id="panel" role="tabpanel"></div>
+    <div id="secciones"></div>
     <div id="cta"></div>
   </div>
 </section>
@@ -274,19 +272,9 @@ function lluvia(colorCentro) {
     if (d.carta) lista.push(["Carta", el("div", { className: "carta serif", textContent: d.carta })]);
     else if (d.demo) lista.push(["Carta", hueco("Aquí va la carta escrita por el cliente")]);
 
-    const tabs = $("tabs"), panel = $("panel");
-    if (!lista.length) { panel.hidden = true; return; }
-    const ir = k => {
-      [...tabs.children].forEach((b, i) => b.setAttribute("aria-selected", i === k));
-      panel.replaceChildren(lista[k][1]);
-    };
-    lista.forEach(([nombre], k) => {
-      const b = el("button", { type: "button", className: "tab", textContent: nombre });
-      b.setAttribute("role", "tab");
-      b.addEventListener("click", () => ir(k));
-      tabs.append(b);
+    lista.forEach(([nombre, nodo]) => {
+      $("secciones").append(el("section", null, el("h2", { className: "serif", textContent: nombre }), nodo));
     });
-    ir(0);
   }
 
   function llamado() {
@@ -301,6 +289,7 @@ function lluvia(colorCentro) {
     await sleep(quieto ? 0 : 600);
     $("intro").hidden = true;
     $("escena").hidden = false;
+    scrollTo(0, 0);
     contador(); paneles(); llamado(); ramo();
     await sleep(quieto ? 0 : 2400);
     await escribir($("mensaje"), d.dedicatoria);
