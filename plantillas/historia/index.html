@@ -69,6 +69,14 @@
   .cartal>*{flex:none}
   .sig,.btn{font:600 .95rem "Nunito Sans",sans-serif;color:#fff;background:rgba(255,255,255,.1);border:2px solid var(--c);border-radius:999px;padding:8px 20px;cursor:pointer;text-decoration:none;display:inline-block}
   .final .lat{width:92px}
+  .rasca{position:relative;width:min(100%,320px);aspect-ratio:4/3;border-radius:16px;overflow:hidden;box-shadow:0 10px 36px rgba(0,0,0,.55);touch-action:none;flex:none}
+  .rasca .debajo{position:absolute;inset:0;display:grid;place-items:center;padding:18px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));font-size:clamp(1.15rem,5.4vw,1.5rem);line-height:1.3}
+  .rasca .debajo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .rasca canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity .8s;touch-action:none}
+  .rasca canvas.fuera{opacity:0;pointer-events:none}
+  .fila{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:64px}
+  .si{background:var(--c);transform:scale(var(--k,1));transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  .no{transition:left .18s,top .18s}
   @media (prefers-reduced-motion:reduce){.lat,#pista,.disco,.kb,.ondas i{animation:none}#toca{transition-duration:.01s}.sl{animation:none}}
 </style>
 </head>
@@ -206,6 +214,32 @@ function motor(paleta) {
     } });
   });
 
+  if (d.sorpresa && (d.sorpresa.texto || d.sorpresa.foto)) S.push({ dur: 0, build() {
+    const sp = d.sorpresa, cv = el("canvas"), debajo = el("div", { className: "debajo serif" });
+    if (sp.foto) debajo.append(el("img", { src: sp.foto, alt: "" }));
+    if (sp.texto) debajo.append(el("span", { textContent: sp.texto, style: sp.foto ? "position:relative;align-self:end;padding:50px 4px 4px;text-shadow:0 2px 10px #000" : "" }));
+    const pista = el("p", { className: "live", textContent: "Rasca con el dedo" }), sig = continuar(); sig.style.visibility = "hidden";
+    const s = capa("f3", el("p", { className: "texto serif", textContent: sp.titulo || "Rasca para descubrir" }), el("div", { className: "rasca" }, debajo, cv), pista, sig);
+    requestAnimationFrame(() => {
+      const k = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+      cv.width = w * k; cv.height = h * k;
+      const cx = cv.getContext("2d"); cx.scale(k, k);
+      const g = cx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#dcdce6"); g.addColorStop(.5, "#9a9aac"); g.addColorStop(1, "#cacad7");
+      cx.fillStyle = g; cx.fillRect(0, 0, w, h);
+      cx.fillStyle = "rgba(60,60,80,.55)"; cx.font = 'italic 500 22px "Playfair Display",Georgia,serif'; cx.textAlign = "center"; cx.fillText("Rasca aquí", w / 2, h / 2 + 6);
+      const celdas = new Set(), cols = 16, filas = 12; let listo = false, ant = null;
+      const raya = e => {
+        const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        cx.globalCompositeOperation = "destination-out"; cx.lineWidth = 48; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(ant ? ant.x : x, ant ? ant.y : y); cx.lineTo(x, y); cx.stroke();
+        ant = { x, y }; celdas.add(Math.floor(x / w * cols) + "," + Math.floor(y / h * filas));
+        if (!listo && celdas.size > cols * filas * .4) { listo = true; cv.classList.add("fuera"); pista.textContent = ""; sig.style.visibility = "visible"; if (navigator.vibrate) navigator.vibrate(30); m.chispas(innerWidth / 2, innerHeight / 2, 16); }
+      };
+      cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); ant = null; raya(e); });
+      cv.addEventListener("pointermove", e => { if (cv.hasPointerCapture(e.pointerId)) raya(e); });
+    });
+    return s;
+  } });
+
   if (c && (c.titulo || c.audio)) S.push({ dur: 8000, build() {
     const centro = c.portada ? el("img", { src: c.portada, alt: "" }) : el("b");
     const s = capa("f3", el("div", { className: "disco" }, centro), el("p", { className: "texto serif", textContent: c.titulo || "Nuestra canción" }), el("p", { className: "live", textContent: c.artista || "" }));
@@ -231,9 +265,27 @@ function motor(paleta) {
   } });
 
   S.push({ dur: 0, final: true, build() {
-    const s = capa("f1 final"), h = corazon(92);
+    const s = capa("f1 final"), h = corazon(92), q = d.pregunta;
     const r = el("button", { type: "button", className: "sig", textContent: "Verlo otra vez" }); r.addEventListener("click", () => ir(0));
-    s.append(h, el("p", { className: "texto serif", textContent: d.firma || "Con amor" }), r);
+    if (!q) { s.append(h, el("p", { className: "texto serif", textContent: d.firma || "Con amor" }), r); return s; }
+    const t = el("p", { className: "texto serif", textContent: q.texto }), fila = el("div", { className: "fila" });
+    const si = el("button", { type: "button", className: "sig si", textContent: q.si || "Sí" }), no = el("button", { type: "button", className: "sig no", textContent: q.no || "No" });
+    let huidas = 0;
+    const huir = e => {
+      e.preventDefault(); huidas++;
+      const R = s.getBoundingClientRect(), w = no.offsetWidth, hh = no.offsetHeight;
+      no.style.position = "absolute"; no.style.left = (20 + Math.random() * Math.max(10, R.width - w - 40)) + "px"; no.style.top = (150 + Math.random() * Math.max(10, R.height - hh - 230)) + "px";
+      si.style.setProperty("--k", 1 + Math.min(huidas, 10) * .12);
+      if (huidas >= 10) no.hidden = true;
+    };
+    ["pointerenter", "pointerdown", "click"].forEach(ev => no.addEventListener(ev, huir));
+    si.addEventListener("click", () => {
+      t.textContent = q.respuesta || "Lo sabía."; fila.replaceChildren(); no.remove();
+      m.empezar(); m.chispas(innerWidth / 2, innerHeight / 2, 30); if (navigator.vibrate) navigator.vibrate([40, 60, 90]);
+      if (q.whatsapp) fila.append(el("a", { className: "btn", href: "https://wa.me/" + q.whatsapp + "?text=" + encodeURIComponent(q.mensaje_si || "Dije que sí"), target: "_blank", rel: "noopener", textContent: "Avisarle por WhatsApp" }));
+      fila.append(r); if (d.firma) s.append(el("p", { className: "peq serif", textContent: d.firma }));
+    });
+    fila.append(si, no); s.append(h, t, fila);
     return s;
   } });
 
@@ -252,7 +304,7 @@ function motor(paleta) {
     lamina.replaceChildren(nodo);
     S[k].silencio ? silenciar() : reanudar();
     if (nodo.video) limpiar.push(() => nodo.video.pause());
-    if (s.final) m.empezar();
+    if (s.final && !d.pregunta) m.empezar();
   }
   function cuadro(t) {
     const dt = ult ? t - ult : 0; ult = t;
@@ -266,7 +318,7 @@ function motor(paleta) {
   function pausar(p) { pausa = p; marco.classList.toggle("pausa", p); const v = lamina.querySelector("video"); if (v) p ? v.pause() : v.play().catch(() => {}); }
 
   let abajo = false, sostenido = false, timer;
-  marco.addEventListener("pointerdown", e => { if (e.target.closest("button,a,audio,.carta")) return; abajo = true; sostenido = false; timer = setTimeout(() => { sostenido = true; pausar(true); }, 250); });
+  marco.addEventListener("pointerdown", e => { if (e.target.closest("button,a,audio,.carta,.rasca")) return; abajo = true; sostenido = false; timer = setTimeout(() => { sostenido = true; pausar(true); }, 250); });
   marco.addEventListener("pointerup", e => {
     clearTimeout(timer); if (!abajo) return; abajo = false;
     if (sostenido) { pausar(false); return; }

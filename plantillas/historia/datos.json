@@ -67,5 +67,16 @@
       "texto": "Una Navidad que no olvidaremos"
     }
   ],
-  "carta": "María,\n\nEscribo estas líneas para decirte lo que a veces me cuesta decir en voz alta.\n\nGracias por estar en los días buenos y por quedarte en los difíciles. Contigo todo se siente más liviano.\n\nEsta carta es un ejemplo: aquí irá el texto que escriba cada cliente.\n\nJuan"
+  "carta": "María,\n\nEscribo estas líneas para decirte lo que a veces me cuesta decir en voz alta.\n\nGracias por estar en los días buenos y por quedarte en los difíciles. Contigo todo se siente más liviano.\n\nEsta carta es un ejemplo: aquí irá el texto que escriba cada cliente.\n\nJuan",
+  "sorpresa": {
+    "titulo": "Rasca para descubrir",
+    "texto": "Eres mi lugar favorito en el mundo."
+  },
+  "pregunta": {
+    "texto": "¿Quieres seguir escribiendo esta historia conmigo?",
+    "si": "Sí, siempre",
+    "no": "No",
+    "respuesta": "Lo sabía.",
+    "mensaje_si": "Dije que sí. Te quiero."
+  }
 }
