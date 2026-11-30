@@ -21,6 +21,11 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
   .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
   .cover{height:170px;display:grid;place-items:center;font-size:3.6rem}
+  .cover.noche{background-color:#2a1245!important;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 95px,#fff,transparent),radial-gradient(1.6px 1.6px at 150px 55px,#ffd166,transparent),radial-gradient(1.4px 1.4px at 60px 10px,#fff,transparent)!important;background-size:160px 120px;animation:llueve 3.2s linear infinite}
+  @keyframes llueve{to{background-position:160px 120px}}
+  .cover.latidos{background-color:#3a0a1d!important;background-image:radial-gradient(4px 4px at 20px 30px,#ff8fa3,transparent),radial-gradient(5px 5px at 90px 95px,#ff2d55,transparent),radial-gradient(3px 3px at 150px 55px,#ffc2d1,transparent),radial-gradient(3px 3px at 60px 10px,#fff,transparent)!important;background-size:160px 120px;animation:cae 5s linear infinite}
+  @keyframes cae{to{background-position:0 120px}}
+  @media (prefers-reduced-motion:reduce){.cover.noche,.cover.latidos{animation-duration:14s}}
   .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
   h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:1.4rem;margin:0}
   .body p{margin:0;opacity:.8;flex:1}
@@ -56,7 +61,13 @@
       demo: "pedidos/6-meses/", disponible: true },
     { id: "flores", nombre: "Flores", emoji: "💐", fondo: "#2a1245",
       texto: "Un ramo que florece bajo las estrellas, con tu dedicatoria, fotos, canción y mensaje de voz.",
-      demo: "plantillas/flores/", disponible: true },
+      demo: "plantillas/flores/", clase: "noche", disponible: true },
+    { id: "corazon", nombre: "Corazón", emoji: "💗", fondo: "#3a0a1d", clase: "latidos",
+      texto: "Un corazón que late y crece con cada toque, y al final se abre una lluvia de corazones con tus fotos, canción y carta.",
+      demo: "plantillas/corazon/", disponible: true },
+    { id: "historia", nombre: "Historia", emoji: "📱", fondo: "#3a0a1d", clase: "latidos",
+      texto: "Tus recuerdos como stories, con una sorpresa para rascar y una pregunta final con un No imposible de tocar. Quien lo recibe responde por WhatsApp.",
+      demo: "plantillas/historia/", disponible: true },
     { id: "navidad", nombre: "Navidad", emoji: "🎄", fondo: "#e4f1ea",
       texto: "Una versión navideña con tus fotos, tu mensaje y tu canción favorita de la época.",
       demo: "", disponible: false }
@@ -68,7 +79,7 @@
     const card = document.createElement("article");
     card.className = "card";
     card.innerHTML =
-      '<div class="cover" style="background:' + p.fondo + '" aria-hidden="true">' + p.emoji + '</div>' +
+      '<div class="cover ' + (p.clase || '') + '" style="background:' + p.fondo + '" aria-hidden="true">' + p.emoji + '</div>' +
       '<div class="body"><h2>' + p.nombre + '</h2><p>' + p.texto + '</p><div class="row">' +
       (p.disponible
         ? '<a class="btn" href="' + p.demo + '" target="_blank" rel="noopener">Ver ejemplo</a>' +
