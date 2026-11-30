@@ -36,12 +36,14 @@
   @keyframes abre{to{transform:scale(1)}}
   #mensaje{font-size:1.35rem;min-height:4em;margin:0 0 6px;white-space:pre-line}
   #firma{opacity:0;transition:opacity 1s;margin:0}
+  #contador{margin:10px 0 0;opacity:.85;font-size:1.05rem}
   #extras{opacity:0;transition:opacity 1.2s;margin-top:34px;display:flex;flex-direction:column;gap:34px}
   #extras.on{opacity:1}
   h2{font-size:1.4rem;margin:0 0 12px}
   .fotos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:4px 22px;-webkit-overflow-scrolling:touch}
   .fotos figure{flex:0 0 78%;max-width:340px;margin:0;scroll-snap-align:center}
-  .fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;cursor:zoom-in;display:block}
+  .fotos img,.fotos video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block;background:#000}
+  .fotos img{cursor:zoom-in}
   figcaption{font-size:.92rem;opacity:.8;margin-top:6px}
   .cancion{display:flex;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:12px}
   .cancion img{width:84px;height:84px;object-fit:cover;border-radius:10px}
@@ -52,11 +54,18 @@
   #lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
   #lb.on{display:flex}
   #lb img{max-width:100%;max-height:100%;border-radius:10px}
-  @media (prefers-reduced-motion:reduce){.tallo,.cabeza{animation-duration:.01s;animation-delay:0s}#stars i{animation:none}}
+  #meteoros{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  #meteoros i{position:absolute;height:2px;width:var(--l,90px);background:linear-gradient(90deg,transparent,#fff);filter:drop-shadow(0 0 4px #fff);opacity:0;animation:caer linear forwards}
+  @keyframes caer{0%{opacity:0;transform:translate(0,0) rotate(55deg)}12%{opacity:1}100%{opacity:0;transform:translate(70vh,100vh) rotate(55deg)}}
+  .hueco{border:2px dashed rgba(255,255,255,.4);border-radius:14px;padding:28px 16px;text-align:center;opacity:.85}
+  .carta{background:#fff8ef;color:#3a2a2a;border-radius:8px;padding:26px 24px;text-align:left;white-space:pre-line;font-size:1.15rem;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  #musica{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;padding:9px 16px;font-size:.9rem;background:rgba(10,8,30,.7);backdrop-filter:blur(6px)}
+  @media (prefers-reduced-motion:reduce){#meteoros{display:none}.tallo,.cabeza{animation-duration:.01s;animation-delay:0s}#stars i{animation:none}}
 </style>
 </head>
 <body>
 <div id="stars" aria-hidden="true"></div>
+<div id="meteoros" aria-hidden="true"></div>
 
 <section id="intro">
   <h1 class="serif" id="titulo"></h1>
@@ -68,9 +77,11 @@
   <div id="ramo" aria-hidden="true"></div>
   <p id="mensaje" class="serif"></p>
   <p id="firma" class="serif"></p>
+  <p id="contador" class="serif"></p>
   <div id="extras"></div>
 </section>
 
+<button id="musica" type="button" hidden>⏸ Música</button>
 <div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
 
 <script>
@@ -83,7 +94,8 @@ const DEMO = {
   colores: { flor: "#ff5d8f", centro: "#ffd166" },
   cancion: null,
   nota_de_voz: "",
-  fotos: []
+  fotos: [],
+  carta: ""
 };
 
 const $ = id => document.getElementById(id);
@@ -123,8 +135,29 @@ async function escribir(nodo, texto) {
     estrellas.append(s);
   }
 
+  if (!quieto) {
+    const cielo = $("meteoros");
+    setInterval(() => {
+      if (document.hidden) return;
+      const m = document.createElement("i");
+      m.style.cssText = "left:" + (Math.random() * 110 - 30) + "%;top:" + (-6 - Math.random() * 10) + "%;--l:" + (60 + Math.random() * 80) + "px;animation-duration:" + (1.1 + Math.random() * 1.4) + "s";
+      m.addEventListener("animationend", () => m.remove());
+      cielo.append(m);
+    }, 260);
+  }
+
   const c = d.cancion;
   const audio = c && c.audio ? Object.assign(new Audio(c.audio), { loop: true, preload: "auto" }) : null;
+
+  let queriaSonar = false;
+  const pausarMusica = () => { if (audio && !audio.paused) { queriaSonar = true; audio.pause(); } };
+  const reanudarMusica = () => { if (audio && queriaSonar) { queriaSonar = false; audio.play().catch(() => {}); } };
+  const botonMusica = $("musica");
+  if (audio) {
+    botonMusica.addEventListener("click", () => { queriaSonar = false; audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
+    audio.addEventListener("play", () => botonMusica.textContent = "⏸ Música");
+    audio.addEventListener("pause", () => botonMusica.textContent = "▶ Música");
+  }
 
   function ramo() {
     const posiciones = [8, 26, 46, 66, 84], alturas = [150, 200, 230, 190, 140];
@@ -142,19 +175,30 @@ async function escribir(nodo, texto) {
 
   function extras() {
     const cont = $("extras");
+    // En modo demo ("demo": true en datos.json) se muestran espacios vacíos donde irá cada cosa.
+    const hueco = (titulo, texto) => el("div", null, el("h2", { className: "serif", textContent: titulo }), el("div", { className: "hueco", textContent: texto }));
 
     if (d.fotos && d.fotos.length) {
       const tira = el("div", { className: "fotos" });
       d.fotos.forEach(f => {
         const o = typeof f === "string" ? { src: f } : f;
-        const img = el("img", { src: o.src, alt: o.texto || "Foto", loading: "lazy" });
-        img.addEventListener("click", () => { $("lb").firstElementChild.src = o.src; $("lb").classList.add("on"); });
-        const fig = el("figure", null, img);
+        const ruta = o.video || o.src || "";
+        let medio;
+        if (o.video || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(ruta)) {
+          medio = el("video", { src: ruta, poster: o.poster || "", controls: true, playsInline: true, preload: "metadata" });
+          medio.addEventListener("play", pausarMusica);
+          medio.addEventListener("pause", reanudarMusica);
+          medio.addEventListener("ended", reanudarMusica);
+        } else {
+          medio = el("img", { src: ruta, alt: o.texto || "Foto", loading: "lazy" });
+          medio.addEventListener("click", () => { $("lb").firstElementChild.src = ruta; $("lb").classList.add("on"); });
+        }
+        const fig = el("figure", null, medio);
         if (o.texto) fig.append(el("figcaption", { textContent: o.texto }));
         tira.append(fig);
       });
       cont.append(el("div", null, el("h2", { className: "serif", textContent: "Recuerdos" }), tira));
-    }
+    } else if (d.demo) cont.append(hueco("Recuerdos", "Aquí van las fotos y los videos del cliente"));
 
     if (c && (c.titulo || c.audio || c.enlace)) {
       const info = el("div", null, el("strong", { textContent: c.titulo || "Nuestra canción" }), el("span", { textContent: c.artista || "" }));
@@ -172,18 +216,28 @@ async function escribir(nodo, texto) {
       if (c.portada) tarjeta.append(el("img", { src: c.portada, alt: "" }));
       tarjeta.append(info);
       cont.append(el("div", null, el("h2", { className: "serif", textContent: "Una canción para ti" }), tarjeta));
-    }
+    } else if (d.demo) cont.append(hueco("Una canción para ti", "Aquí va la canción: portada, título y artista"));
 
     if (d.nota_de_voz) {
       const a = el("audio", { src: d.nota_de_voz, controls: true, preload: "none" });
-      a.addEventListener("play", () => audio && audio.pause());
+      a.addEventListener("play", pausarMusica);
+      a.addEventListener("pause", reanudarMusica);
+      a.addEventListener("ended", reanudarMusica);
       cont.append(el("div", null, el("h2", { className: "serif", textContent: "Un mensaje de voz" }), a));
+    } else if (d.demo) cont.append(hueco("Un mensaje de voz", "Aquí va el audio que el cliente quiera enviar"));
+
+    if (d.carta) {
+      cont.append(el("div", null, el("h2", { className: "serif", textContent: "Una carta para ti" }), el("div", { className: "carta serif", textContent: d.carta })));
+    } else if (d.demo) cont.append(hueco("Una carta para ti", "Aquí va la carta escrita por el cliente"));
+    if (d.demo && d.whatsapp) {
+      const msg = encodeURIComponent("Hola, quiero el regalo con QR de la plantilla " + (d.nombre_plantilla || "Flores"));
+      cont.append(el("div", { style: "text-align:center" }, el("a", { className: "btn", href: "https://wa.me/" + d.whatsapp + "?text=" + msg, target: "_blank", rel: "noopener", textContent: "Quiero este regalo" })));
     }
   }
 
   $("abrir").addEventListener("click", async () => {
     $("intro").classList.add("fuera");
-    if (audio) audio.play().catch(() => {});      // el toque en "Abrir" permite sonar en iPhone
+    if (audio) { audio.play().catch(() => {}); botonMusica.hidden = false; }      // el toque en "Abrir" permite sonar en iPhone
     await sleep(quieto ? 0 : 600);
     $("intro").hidden = true;
     $("escena").hidden = false;
@@ -191,6 +245,10 @@ async function escribir(nodo, texto) {
     await sleep(quieto ? 0 : 2800);
     await escribir($("mensaje"), d.dedicatoria);
     if (d.firma) { $("firma").textContent = d.firma; $("firma").style.opacity = 1; }
+    if (d.desde) {
+      const dias = Math.floor((Date.now() - new Date(d.desde + "T00:00:00").getTime()) / 86400000);
+      if (dias >= 0) $("contador").textContent = dias + (dias === 1 ? " día " : " días ") + (d.desde_texto || "juntos");
+    }
     extras();
     await sleep(100);
     $("extras").classList.add("on");
