@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regalos con QR · Elige tu plantilla</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Nunito+Sans:wght@400;600&display=swap">
+<style>
+  :root{--red:#e0132f;--ink:#2b1a1d;--soft:#fdf3f4;--line:#f0d9dc;--pine:#14463a;--gold:#f2c14e;
+    box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  body{margin:0;background:#fff;color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.55}
+  main{max-width:980px;margin:0 auto;padding:40px 22px 72px}
+  header{text-align:center;margin-bottom:36px}
+  .heart{width:72px;animation:beat 1.2s ease-in-out infinite}
+  @keyframes beat{50%{transform:scale(1.1)}}
+  @media (prefers-reduced-motion:reduce){.heart{animation:none}}
+  h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.15;margin:12px 0 8px}
+  header p{max-width:46ch;margin:0 auto;opacity:.8}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+  .cover{height:170px;display:grid;place-items:center;font-size:3.6rem}
+  .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:1.4rem;margin:0}
+  .body p{margin:0;opacity:.8;flex:1}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .btn{display:inline-block;padding:11px 18px;border-radius:999px;font:600 .95rem "Nunito Sans",sans-serif;text-decoration:none;border:2px solid var(--red);color:var(--red);background:#fff}
+  .btn.main{background:var(--red);color:#fff}
+  .btn.off{border-color:var(--line);color:#a08a8d;background:var(--soft);pointer-events:none}
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  footer{text-align:center;margin-top:40px;opacity:.7;font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="heart" viewBox="0 0 100 90" aria-hidden="true"><path fill="#e0132f" d="M50 88C20 62 4 46 4 28 4 14 15 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c13 0 24 10 24 24 0 18-16 34-46 60z"/></svg>
+    <h1>Un regalo que se abre con un QR</h1>
+    <p>Elige el estilo que más se parezca a lo que quieres decir. Nosotras lo armamos con tus fotos, tu mensaje y tu canción.</p>
+  </header>
+
+  <section class="grid" id="catalogo" aria-label="Plantillas disponibles"></section>
+
+  <footer>¿No encuentras tu ocasión? Escríbenos y la creamos contigo.</footer>
+</main>
+
+<script>
+  // Número de WhatsApp (con código de país de Colombia)
+  const WHATSAPP = "573243597067";
+
+  // Para agregar una plantilla nueva: una línea más en esta lista.
+  const PLANTILLAS = [
+    { id: "amor", nombre: "Amor", emoji: "❤️", fondo: "#fdf3f4",
+      texto: "Fotos, una canción y un mensaje que se revela al tocar el corazón. Ideal para aniversarios y meses juntos.",
+      demo: "pedidos/6-meses/", disponible: true },
+    { id: "flores", nombre: "Flores", emoji: "💐", fondo: "#2a1245",
+      texto: "Un ramo que florece bajo las estrellas, con tu dedicatoria, fotos, canción y mensaje de voz.",
+      demo: "plantillas/flores/", disponible: true },
+    { id: "navidad", nombre: "Navidad", emoji: "🎄", fondo: "#e4f1ea",
+      texto: "Una versión navideña con tus fotos, tu mensaje y tu canción favorita de la época.",
+      demo: "", disponible: false }
+  ];
+
+  const cont = document.getElementById("catalogo");
+  PLANTILLAS.forEach(p => {
+    const msg = encodeURIComponent("Hola, quiero el regalo con QR de la plantilla " + p.nombre);
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML =
+      '<div class="cover" style="background:' + p.fondo + '" aria-hidden="true">' + p.emoji + '</div>' +
+      '<div class="body"><h2>' + p.nombre + '</h2><p>' + p.texto + '</p><div class="row">' +
+      (p.disponible
+        ? '<a class="btn" href="' + p.demo + '" target="_blank" rel="noopener">Ver ejemplo</a>' +
+          '<a class="btn main" href="https://wa.me/' + WHATSAPP + '?text=' + msg + '" target="_blank" rel="noopener">Quiero este</a>'
+        : '<span class="btn off">Próximamente</span>') +
+      '</div></div>';
+    cont.appendChild(card);
+  });
+</script>
+</body>
+</html>

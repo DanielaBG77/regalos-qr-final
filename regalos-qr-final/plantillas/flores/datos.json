@@ -1,0 +1,20 @@
+{
+  "plantilla": "flores",
+  "titulo": "Tengo algo para ti",
+  "para": "María",
+  "dedicatoria": "Gracias por cada día a tu lado.\nEstas flores nunca se marchitan.",
+  "firma": "Con cariño, Juan",
+  "colores": { "flor": "#ff5d8f", "centro": "#ffd166" },
+  "cancion": {
+    "titulo": "Nombre de la canción",
+    "artista": "Artista",
+    "portada": "",
+    "audio": "",
+    "enlace": "https://open.spotify.com/"
+  },
+  "nota_de_voz": "",
+  "fotos": [
+    { "src": "fotos/001.jpg", "texto": "Nuestro primer viaje" },
+    "fotos/002.jpg"
+  ]
+}
