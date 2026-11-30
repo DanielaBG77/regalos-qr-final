@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Santa tiene un mensaje para ti</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Nunito+Sans:wght@400;600&display=swap">
+<style>
+  :root{--rojo:#d62839;--oro:#f5c542;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;min-height:100svh;color:#fff;background:linear-gradient(#070b2a,#16225a 55%,#26357a);background-attachment:fixed;font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+  .serif{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500}
+  #nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  #luna{position:fixed;top:7%;right:9%;width:56px;height:56px;border-radius:50%;background:#fff6d6;box-shadow:0 0 40px 14px rgba(255,246,214,.3);z-index:0}
+  main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:16px 18px 90px}
+  #intro{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;transition:opacity .7s}
+  #intro.fuera{opacity:0}
+  h1{font-size:clamp(2rem,8.5vw,3rem);line-height:1.15;margin:0;text-shadow:0 0 24px var(--rojo)}
+  #para{margin:0;opacity:.85;font-size:1.15rem}
+  button,.btn{font:600 1rem "Nunito Sans",sans-serif;color:#fff;background:transparent;border:2px solid var(--oro);border-radius:999px;padding:12px 26px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 0 18px rgba(245,197,66,.4)}
+  button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  #abrir{margin-top:18px}
+  #escenario{margin:26px -8px 0}
+  #escenario svg{width:100%;display:block;overflow:visible}
+  /* trineo corriendo */
+  .tiro{transform:translateX(-470px)}
+  .corre .tiro{animation:entra 3.4s cubic-bezier(.2,.75,.3,1) forwards}
+  @keyframes entra{to{transform:translateX(0)}}
+  .galope{animation:salto .34s ease-in-out infinite alternate}
+  @keyframes salto{to{transform:translateY(-5px)}}
+  .pata{transform-box:fill-box;transform-origin:50% 0;animation:pata .34s ease-in-out infinite alternate}
+  .pata.b{animation-direction:alternate-reverse}
+  @keyframes pata{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+  .nariz{filter:drop-shadow(0 0 6px #ff2a2a)}
+  .parado .galope,.parado .pata{animation:none}
+  .parado .santa1{opacity:0}
+  .santa2{opacity:0}
+  .parado .santa2{animation:baja 1.1s forwards cubic-bezier(.3,1.2,.5,1)}
+  @keyframes baja{from{opacity:0;transform:translate(70px,-60px) scale(.6)}35%{opacity:1}to{opacity:1;transform:none}}
+  .brazo{transform-box:fill-box;transform-origin:50% 100%;animation:saluda .5s ease-in-out infinite alternate}
+  @keyframes saluda{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}
+  .hablando .barba{transform-box:fill-box;transform-origin:50% 0;animation:boca .25s ease-in-out infinite alternate}
+  @keyframes boca{to{transform:scaleY(1.2)}}
+  #burbuja{position:relative;background:#fff;color:#2b1a1d;border-radius:18px;padding:14px 16px;margin:16px auto 0;max-width:440px;font-size:1.05rem;min-height:3.2em;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  #burbuja::before{content:"";position:absolute;top:-10px;left:36%;border:10px solid transparent;border-top:0;border-bottom-color:#fff}
+  #regalo{display:flex;flex-direction:column;align-items:center;gap:4px;margin:22px auto 0;border:0;box-shadow:none;background:none;animation:salta 1s ease-in-out infinite alternate}
+  @keyframes salta{to{transform:translateY(-9px)}}
+  .conf{position:fixed;width:8px;height:12px;z-index:8;pointer-events:none;animation:vuela 1.5s ease-out forwards}
+  @keyframes vuela{to{transform:translate(var(--x),calc(var(--y) + 170px)) rotate(var(--r));opacity:0}}
+  #contenido{display:flex;flex-direction:column;gap:38px;margin-top:34px;opacity:0;transition:opacity 1.2s}
+  #contenido.on{opacity:1}
+  h2{font-size:1.45rem;margin:0 0 10px}
+  .tira{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 22px 24px;margin:0 -18px}
+  .pola{flex:0 0 auto;width:210px;margin:0;background:#fff;color:#333;padding:10px 10px 38px;border-radius:4px;box-shadow:0 8px 20px rgba(0,0,0,.45);transform:rotate(var(--g));scroll-snap-align:center;position:relative}
+  .pola::before{content:"";position:absolute;top:-10px;left:38%;width:56px;height:18px;background:rgba(245,197,66,.65);transform:rotate(-4deg)}
+  .pola img,.pola video{width:100%;aspect-ratio:1/1.1;object-fit:cover;display:block;background:#000;cursor:zoom-in}
+  .pola video{cursor:auto}
+  .pola figcaption{position:absolute;left:10px;right:10px;bottom:9px;text-align:center;font-size:.86rem}
+  .cancion{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px}
+  .disco{width:84px;height:84px;border-radius:50%;object-fit:cover;border:6px solid #0b0b12;animation:giro 7s linear infinite;animation-play-state:paused;flex:none}
+  .sonando .disco{animation-play-state:running}
+  @keyframes giro{to{transform:rotate(360deg)}}
+  .cancion strong{display:block}
+  .cancion button{padding:6px 14px;font-size:.88rem;box-shadow:none;margin-top:8px}
+  .carta{background:linear-gradient(#f7ead0,#efdcb4);color:#4a3320;border:3px double #b8892b;border-radius:6px;padding:26px 22px 40px;position:relative;white-space:pre-line;font-size:1.12rem;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .carta::after{content:"🎅";position:absolute;right:16px;bottom:-18px;width:44px;height:44px;border-radius:50%;background:#b81d2e;display:grid;place-items:center;font-size:1.4rem;box-shadow:0 4px 10px rgba(0,0,0,.4);font-style:normal}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+  #lb.on{display:flex}
+  #lb img{max-width:100%;max-height:100%;border-radius:10px}
+  #musica{position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top,0px));z-index:5;padding:7px 14px;font-size:.85rem;box-shadow:none;background:rgba(7,11,42,.7);backdrop-filter:blur(6px)}
+  @media (prefers-reduced-motion:reduce){.galope,.pata,.brazo,#regalo,.hablando .barba{animation:none}.corre .tiro{animation-duration:.01s}.parado .santa2{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<div id="luna" aria-hidden="true"></div>
+<main>
+  <section id="intro">
+    <h1 class="serif" id="titulo"></h1>
+    <p id="para" class="serif"></p>
+    <button id="abrir" type="button">Abrir</button>
+  </section>
+
+  <section id="escena" hidden>
+    <div id="escenario"></div>
+    <div id="burbuja" class="serif" hidden><span id="dicho"></span></div>
+    <button id="regalo" type="button" hidden aria-label="Abrir el regalo">
+      <svg viewBox="0 0 100 100" width="96" aria-hidden="true"><rect x="14" y="44" width="72" height="46" rx="4" fill="#d62839"/><rect x="45" y="44" width="10" height="46" fill="#f5c542"/><rect x="10" y="32" width="80" height="16" rx="4" fill="#b81d2e"/><rect x="45" y="32" width="10" height="16" fill="#f5c542"/><ellipse cx="38" cy="26" rx="14" ry="9" fill="#f5c542"/><ellipse cx="62" cy="26" rx="14" ry="9" fill="#f5c542"/><circle cx="50" cy="30" r="6" fill="#c98f1a"/></svg>
+      <span>Toca tu regalo</span>
+    </button>
+    <div id="contenido"></div>
+  </section>
+</main>
+<button id="musica" type="button" hidden>⏸ Música</button>
+<div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+
+<script>
+/* Datos de ejemplo por si datos.json no carga. */
+const DEMO = { titulo: "Santa tiene un mensaje para ti", para: "", santa: { mensaje: "¡Jo, jo, jo! Feliz Navidad.", audio: "" }, cancion: null, fotos: [], carta: "" };
+
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+async function cargar() { try { const r = await fetch("datos.json", { cache: "no-cache" }); if (!r.ok) throw 0; return await r.json(); } catch (e) { return {}; } }
+function el(tag, props, ...hijos) { const e = Object.assign(document.createElement(tag), props || {}); hijos.forEach(h => e.append(h)); return e; }
+
+function nieve() {
+  const cv = $("nieve"), cx = cv.getContext("2d"); let W, H, copos = [], ult = 0;
+  const nuevo = ini => ({ x: Math.random() * W, y: ini ? Math.random() * H : -10, r: 1 + Math.random() * 2.8, v: (quieto ? 15 : 30) + Math.random() * 45, f: Math.random() * 6.28, a: .5 + Math.random() * .5 });
+  function medir() { const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); copos = Array.from({ length: Math.round(Math.min(120, Math.max(50, W / 6)) * (quieto ? .5 : 1)) }, () => nuevo(true)); }
+  function cuadro(t) {
+    const dt = Math.min((t - ult) / 1000, .05); ult = t; cx.clearRect(0, 0, W, H); cx.fillStyle = "#fff";
+    copos.forEach((c, i) => { c.y += c.v * dt; c.x += Math.sin(t / 1400 + c.f) * 18 * dt; if (c.y > H + 10) copos[i] = c = nuevo(false); cx.globalAlpha = c.a; cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, 6.283); cx.fill(); });
+    requestAnimationFrame(cuadro);
+  }
+  addEventListener("resize", medir); medir(); requestAnimationFrame(cuadro);
+}
+
+/* ---------- Dibujo: trineo, renos y Santa ---------- */
+const cara = `<circle r="10.5" fill="#f4c9a4"/><circle cx="-3.6" cy="-2" r="1.2" fill="#222"/><circle cx="3.6" cy="-2" r="1.2" fill="#222"/>
+  <path class="barba" d="M-10.5 2 Q-12 28 0 30 Q12 28 10.5 2 Q0 12 -10.5 2Z" fill="#fff"/><ellipse cy="5" rx="5" ry="2.2" fill="#fff"/>
+  <path d="M-11 -4 Q-9 -26 8 -30 Q4 -20 11 -4Z" fill="#d62839"/><rect x="-12.5" y="-6" width="25" height="6" rx="3" fill="#fff"/><circle cx="9" cy="-31" r="4" fill="#fff"/>`;
+const reno = (x, y, n) => `<g transform="translate(${x} ${y})"><g class="galope">
+  <rect class="pata" x="10" y="26" width="5" height="26" rx="2.5" fill="#5a3a1a"/><rect class="pata b" x="17" y="26" width="5" height="26" rx="2.5" fill="#5a3a1a"/>
+  <rect class="pata b" x="40" y="26" width="5" height="26" rx="2.5" fill="#5a3a1a"/><rect class="pata" x="47" y="26" width="5" height="26" rx="2.5" fill="#5a3a1a"/>
+  <ellipse cx="31" cy="22" rx="26" ry="13" fill="#9a6a38"/><path d="M52 18 L62 2" stroke="#9a6a38" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="66" cy="2" rx="11" ry="8" fill="#9a6a38"/><circle cx="76" cy="4" r="${n ? 4.5 : 3}" fill="${n ? "#ff2a2a" : "#2b1a0e"}" ${n ? 'class="nariz"' : ""}/><circle cx="66" cy="-1" r="1.6" fill="#111"/>
+  <path d="M61 -5 L56 -20 M58 -13 L51 -15 M64 -6 L70 -20 M67 -14 L74 -14" stroke="#e0c07a" stroke-width="2.6" fill="none" stroke-linecap="round"/></g></g>`;
+function dibujar() {
+  $("escenario").innerHTML = `<svg id="lienzo" viewBox="0 0 420 210" aria-hidden="true">
+    <path d="M-20 176 Q110 160 210 172 T440 170 V240 H-20Z" fill="#e8f0ff"/>
+    <g class="tiro">
+      <path d="M140 132 L335 138" stroke="#e0c07a" stroke-width="2.2"/>
+      <g transform="translate(8 100)"><ellipse cx="22" cy="20" rx="20" ry="22" fill="#7a4b24"/>
+        <g class="santa1" transform="translate(78 16)"><ellipse cy="22" rx="15" ry="18" fill="#d62839"/>${cara}</g>
+        <path d="M0 26 Q0 58 34 58 L122 58 Q136 58 138 44 L132 20 Q112 32 96 28 L40 28 Q10 26 0 26Z" fill="#c1121f" stroke="#7d0a12" stroke-width="2"/>
+        <path d="M4 34 Q10 52 36 52 L120 52" stroke="#f5c542" stroke-width="3" fill="none"/>
+        <path d="M-6 74 Q2 66 16 66 L130 66 Q150 66 150 50" stroke="#f5c542" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M30 58 L30 66 M100 58 L100 66" stroke="#f5c542" stroke-width="3"/></g>
+      ${reno(170, 118)}${reno(245, 118)}${reno(320, 118, 1)}
+    </g>
+    <g transform="translate(176 182) scale(1.25)"><g class="santa2">
+      <rect x="-10" y="-16" width="8" height="16" rx="3" fill="#1a1a1a"/><rect x="2" y="-16" width="8" height="16" rx="3" fill="#1a1a1a"/>
+      <ellipse cy="-34" rx="17" ry="22" fill="#d62839"/><rect x="-17" y="-32" width="34" height="6" fill="#1a1a1a"/><rect x="-4" y="-33" width="8" height="8" fill="#f5c542"/>
+      <g transform="translate(-15 -46) rotate(-18)"><rect x="-3.5" width="7" height="22" rx="3.5" fill="#d62839"/><circle cy="24" r="4.2" fill="#fff"/></g>
+      <g transform="translate(15 -48) rotate(38)"><g class="brazo"><rect x="-3.5" y="-24" width="7" height="24" rx="3.5" fill="#d62839"/><circle cy="-26" r="4.2" fill="#fff"/></g></g>
+      <g transform="translate(0 -64)">${cara}</g></g></g></svg>`;
+}
+
+(async () => {
+  const d = Object.assign({}, DEMO, await cargar()), sa = d.santa || {};
+  $("titulo").textContent = d.titulo;
+  $("para").textContent = d.para ? "Para " + d.para : "";
+  document.title = d.para ? "Para " + d.para : "Santa tiene un mensaje para ti";
+  nieve(); dibujar();
+
+  const c = d.cancion;
+  const audio = c && c.audio ? Object.assign(new Audio(c.audio), { loop: true, preload: "auto" }) : null;
+  const voz = sa.audio ? Object.assign(new Audio(sa.audio), { preload: "auto" }) : null;
+  let queria = false;
+  const pausarMusica = () => { if (audio && !audio.paused) { queria = true; audio.pause(); } };
+  const reanudarMusica = () => { if (audio && queria) { queria = false; audio.play().catch(() => {}); } };
+  const bm = $("musica");
+  if (audio) {
+    bm.addEventListener("click", () => { queria = false; audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
+    audio.addEventListener("play", () => bm.textContent = "⏸ Música");
+    audio.addEventListener("pause", () => bm.textContent = "▶ Música");
+  }
+
+  /* La voz de Santa: un archivo de audio (santa.audio) o, si no hay, la voz del dispositivo leyendo santa.mensaje. */
+  function leer(texto) {
+    return new Promise(res => {
+      if (!("speechSynthesis" in window)) return res(false);
+      const u = new SpeechSynthesisUtterance(texto), vs = speechSynthesis.getVoices();
+      const v = vs.find(x => /^es[-_](CO|MX|US|419)/i.test(x.lang)) || vs.find(x => /^es/i.test(x.lang));
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "es-CO";
+      u.pitch = .55; u.rate = .85; u.onend = () => res(true); u.onerror = () => res(false);
+      speechSynthesis.speak(u);
+    });
+  }
+  function desbloquear() {   /* iPhone solo deja sonar audio si se "prepara" durante el toque */
+    if (voz) { voz.muted = true; voz.play().then(() => { voz.pause(); voz.currentTime = 0; voz.muted = false; }).catch(() => { voz.muted = false; }); }
+    if ("speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); }
+  }
+  async function hablar() {
+    const texto = sa.mensaje || "";
+    $("burbuja").hidden = false; $("lienzo").classList.add("hablando"); pausarMusica();
+    const dur = voz && isFinite(voz.duration) ? voz.duration * 1000 : texto.length * 62;
+    const paso = Math.max(25, Math.min(90, dur * .92 / Math.max(1, texto.length)));
+    const escribir = quieto ? Promise.resolve(void ($("dicho").textContent = texto)) : (async () => { for (const ch of texto) { $("dicho").textContent += ch; await sleep(paso); } })();
+    const sonar = voz ? new Promise(r => { voz.onended = r; voz.onerror = r; voz.play().catch(r); setTimeout(r, dur + 4000); })
+                      : Promise.race([leer(texto), sleep(texto.length * 90 + 2500)]);
+    await Promise.all([escribir, sonar]);
+    $("lienzo").classList.remove("hablando"); reanudarMusica();
+  }
+
+  function confeti() {
+    const b = $("regalo").getBoundingClientRect(), cs = ["#ff4d4d", "#ffd34d", "#59b7ff", "#fff", "#ff8ad8", "#7cf29a"];
+    for (let i = 0; i < 46; i++) {
+      const p = el("i", { className: "conf" }), a = Math.random() * 6.28, v = 90 + Math.random() * 190;
+      p.style.cssText = "left:" + (b.left + b.width / 2) + "px;top:" + (b.top + b.height / 2) + "px;background:" + cs[i % 6] + ";--x:" + Math.cos(a) * v + "px;--y:" + (Math.sin(a) * v - 80) + "px;--r:" + Math.random() * 720 + "deg";
+      document.body.append(p); setTimeout(() => p.remove(), 1700);
+    }
+  }
+
+  function contenido() {
+    const cont = $("contenido"), sec = (t, n) => cont.append(el("section", null, el("h2", { className: "serif", textContent: t }), n));
+    if (d.fotos && d.fotos.length) {
+      const tira = el("div", { className: "tira" });
+      d.fotos.forEach((f, i) => {
+        const o = typeof f === "string" ? { src: f } : f, ruta = o.video || o.src || "";
+        let m;
+        if (o.video || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(ruta)) {
+          m = el("video", { src: ruta, poster: o.poster || "", controls: true, playsInline: true, preload: "metadata" });
+          m.addEventListener("play", pausarMusica); m.addEventListener("pause", reanudarMusica); m.addEventListener("ended", reanudarMusica);
+        } else {
+          m = el("img", { src: ruta, alt: o.texto || "Foto", loading: "lazy" });
+          m.addEventListener("click", () => { $("lb").firstElementChild.src = ruta; $("lb").classList.add("on"); });
+        }
+        const fig = el("figure", { className: "pola" }, m);
+        fig.style.setProperty("--g", [-3, 2.5, -1.5, 3, -2.5][i % 5] + "deg");
+        if (o.texto) fig.append(el("figcaption", { className: "serif", textContent: o.texto }));
+        tira.append(fig);
+      });
+      sec("Recuerdos", tira);
+    }
+    if (c && (c.titulo || c.audio || c.enlace)) {
+      const info = el("div", null, el("strong", { textContent: c.titulo || "Una canción para ti" }), el("span", { textContent: c.artista || "" }));
+      const t = el("div", { className: "cancion" });
+      if (audio) {
+        const b = el("button", { type: "button", textContent: "Escuchar" });
+        b.addEventListener("click", () => audio.paused ? audio.play() : audio.pause());
+        audio.addEventListener("play", () => { b.textContent = "Pausar"; t.classList.add("sonando"); });
+        audio.addEventListener("pause", () => { b.textContent = "Escuchar"; t.classList.remove("sonando"); });
+        if (!audio.paused) t.classList.add("sonando");
+        info.append(el("br"), b);
+      }
+      if (c.enlace) info.append(el("br"), el("a", { className: "btn", href: c.enlace, target: "_blank", rel: "noopener", textContent: "Escúchala completa", style: "margin-top:8px;padding:6px 14px;font-size:.88rem;box-shadow:none" }));
+      if (c.portada) t.append(el("img", { className: "disco", src: c.portada, alt: "" }));
+      t.append(info); sec("Canción", t);
+    }
+    if (d.carta) sec("Una carta de Santa", el("div", { className: "carta serif", textContent: d.carta }));
+  }
+
+  $("abrir").addEventListener("click", async () => {
+    desbloquear();
+    $("intro").classList.add("fuera");
+    if (audio) { audio.play().catch(() => {}); bm.hidden = false; }
+    await sleep(quieto ? 0 : 600);
+    $("intro").hidden = true; $("escena").hidden = false; scrollTo(0, 0);
+    $("escenario").classList.add("corre");  await sleep(quieto ? 0 : 3500);
+    $("escenario").classList.add("parado"); await sleep(quieto ? 0 : 1300);
+    await hablar();
+    $("regalo").hidden = false;
+    await new Promise(r => $("regalo").addEventListener("click", r, { once: true }));
+    confeti(); $("regalo").hidden = true; contenido();
+    $("contenido").classList.add("on"); await sleep(250);
+    $("contenido").scrollIntoView({ behavior: quieto ? "auto" : "smooth" });
+  });
+  $("lb").addEventListener("click", () => $("lb").classList.remove("on"));
+  addEventListener("keydown", e => { if (e.key === "Escape") $("lb").classList.remove("on"); });
+})();
+</script>
+</body>
+</html>
