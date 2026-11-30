@@ -6,7 +6,7 @@
   "para": "Claudia",
   "santa": {
     "mensaje": "¡Jo, jo, jo! Feliz aniversario, Claudia. Vengo desde el Polo Norte con un mensaje de parte de Juan: gracias por cada día a tu lado.",
-    "audio": ""
+    "audio": "audio/santa.mp3"
   },
   "colores": {
     "flor": "#d62839",
