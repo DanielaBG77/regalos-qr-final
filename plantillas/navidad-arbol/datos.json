@@ -1,0 +1,69 @@
+{
+  "plantilla": "navidad-arbol",
+  "nombre_plantilla": "Navidad · Árbol",
+  "demo": true,
+  "titulo": "Feliz Navidad",
+  "para": "María",
+  "dedicatoria": "Que esta Navidad se llene de luz,\nrisas y de todo lo que amas.",
+  "firma": "Con mucho cariño, Juan",
+  "colores": {
+    "flor": "#d62839",
+    "centro": "#f5c542"
+  },
+  "cancion": {
+    "titulo": "Música de ejemplo",
+    "artista": "Aquí va la canción que elija el cliente",
+    "portada": "fotos/portada.jpg",
+    "audio": "audio/cancion.mp3",
+    "enlace": ""
+  },
+  "nota_de_voz": "audio/voz.mp3",
+  "fotos": [
+    {
+      "src": "fotos/01.jpg",
+      "texto": "Nuestra primera Navidad"
+    },
+    {
+      "src": "fotos/02.jpg",
+      "texto": "Armando el árbol"
+    },
+    {
+      "video": "videos/ejemplo.mp4",
+      "texto": "Un video de ustedes"
+    },
+    {
+      "src": "fotos/03.jpg",
+      "texto": "Copos y chocolate"
+    },
+    {
+      "src": "fotos/04.jpg",
+      "texto": "Regalos y risas"
+    },
+    {
+      "src": "fotos/05.jpg",
+      "texto": "Nochebuena juntos"
+    },
+    {
+      "src": "fotos/06.jpg",
+      "texto": "Brindis de fin de año"
+    }
+  ],
+  "carta": "María,\n\nEste año quiero agradecerte por cada luz que encendiste en mis días.\n\nQue esta Navidad nos encuentre juntos, con la mesa llena y el corazón tranquilo.\n\nEsta carta es un ejemplo: aquí irá el texto que escriba cada cliente.\n\nJuan",
+  "linea_tiempo": [
+    {
+      "fecha": "2023-12-24",
+      "texto": "Nuestra primera Nochebuena juntos"
+    },
+    {
+      "fecha": "2024-12-08",
+      "texto": "Armamos el árbol por primera vez"
+    },
+    {
+      "fecha": "2025-12-25",
+      "texto": "El mejor regalo fue estar juntos"
+    }
+  ],
+  "escena": "arbol",
+  "hasta": "2026-12-25",
+  "hasta_texto": "Faltan para Navidad"
+}
