@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Para ti</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Nunito+Sans:wght@400;600&display=swap">
+<style>
+  :root{--c:#ff2d55;--suave:#ffc2d1;--ink:#fff;
+    box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;min-height:100svh;color:var(--ink);background:linear-gradient(#14030b,#2b0816 65%,#3a0a1d);background-attachment:fixed;
+    font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+  body.bloqueado{overflow:hidden}
+  .serif{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500}
+  #lluvia{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  #intro,#escena{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:14px 18px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  #intro{min-height:100svh;justify-content:center;gap:22px}
+  #para{margin:0;font-size:1.2rem;opacity:.85}
+  #toca{background:none;border:0;padding:0;box-shadow:none;cursor:pointer;width:min(46vw,200px);transform:scale(var(--s,1));transition:transform .45s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent;position:relative;z-index:6}
+  #toca:focus-visible{outline:3px solid #fff;outline-offset:10px;border-radius:50%}
+  #toca.explota{transition:transform 1s cubic-bezier(.7,0,1,.6);transform:scale(70)}
+  .lat{display:block;width:100%;animation:latido 1.15s ease-in-out infinite;filter:drop-shadow(0 0 22px var(--c))}
+  @keyframes latido{0%,60%,100%{transform:scale(1)}12%{transform:scale(1.14)}26%{transform:scale(1.02)}38%{transform:scale(1.1)}}
+  #pista{margin:0;font-size:1.5rem;animation:pista 1.15s ease-in-out infinite}
+  @keyframes pista{50%{opacity:.45}}
+  #velo{position:fixed;inset:0;background:var(--c);opacity:0;pointer-events:none;z-index:8;transition:opacity .2s}
+  #velo.fuera{transition:opacity 1.2s;opacity:0}
+  #escena{padding:22px 18px 70px;gap:12px}
+  #corazon-chico{width:58px;margin-top:10px}
+  #mensaje{font-size:clamp(1.15rem,4.8vw,1.45rem);min-height:3.2em;margin:0;white-space:pre-line}
+  #firma{margin:0;opacity:0;transition:opacity 1s}
+  #extras{width:100%;opacity:0;transition:opacity 1.2s;display:flex;flex-direction:column;gap:34px;margin-top:10px}
+  #extras.on{opacity:1}
+  #cuenta-t{margin:0 0 6px;opacity:.9}
+  #cajas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .caja{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 2px}
+  .caja b{display:block;font:500 1.5rem "Playfair Display",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--suave)}
+  .caja span{font-size:.78rem;opacity:.8}
+  #secciones{display:flex;flex-direction:column;gap:34px}
+  h2{font-size:1.4rem;margin:0 0 12px;text-align:left}
+  .linea{list-style:none;margin:4px 0 0 6px;padding:0 0 0 14px;border-left:2px solid var(--c);text-align:left}
+  .linea li{position:relative;padding:0 0 14px 12px}
+  .linea li:last-child{padding-bottom:0}
+  .linea li::before{content:"";position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--suave);box-shadow:0 0 8px var(--c)}
+  .linea small{display:block;opacity:.7;font-size:.8rem}
+  .fotos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+  .fotos figure{flex:0 0 74%;max-width:300px;margin:0;scroll-snap-align:center;text-align:left}
+  .fotos img,.fotos video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#000;display:block;cursor:zoom-in}
+  .fotos video{cursor:auto}
+  figcaption{font-size:.9rem;opacity:.8;margin-top:6px}
+  .cancion{display:flex;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px}
+  .cancion img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+  .cancion strong{display:block}
+  .cancion .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  button.p,.btn{font:600 .9rem "Nunito Sans",sans-serif;color:#fff;background:transparent;border:2px solid var(--c);border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+  button.p:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  audio{width:100%}
+  .carta{background:#fff6f0;color:#3a2024;border-radius:8px;padding:24px 22px;text-align:left;white-space:pre-line;font-size:1.12rem;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .hueco{text-align:center;opacity:.85;border:2px dashed rgba(255,255,255,.4);border-radius:14px;padding:28px 16px}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+  #lb.on{display:flex}
+  #lb img{max-width:100%;max-height:100%;border-radius:10px}
+  #musica{position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top,0px));z-index:5;font:600 .85rem "Nunito Sans",sans-serif;color:#fff;border:2px solid var(--c);border-radius:999px;padding:7px 14px;background:rgba(20,3,11,.7);backdrop-filter:blur(6px);cursor:pointer}
+  @media (prefers-reduced-motion:reduce){.lat,#pista{animation:none}#toca{transition-duration:.01s}}
+</style>
+</head>
+<body class="bloqueado">
+<canvas id="lluvia" aria-hidden="true"></canvas>
+<div id="velo" aria-hidden="true"></div>
+
+<section id="intro">
+  <p id="para" class="serif"></p>
+  <button id="toca" type="button" aria-label="Toca el corazón">
+    <svg class="lat" viewBox="0 0 100 90" aria-hidden="true"><defs><radialGradient id="g" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ff8fa3"/><stop offset="1" stop-color="#ff2d55"/></radialGradient></defs><path fill="url(#g)" d="M50 88C20 62 4 46 4 28 4 14 15 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c13 0 24 10 24 24 0 18-16 34-46 60z"/></svg>
+  </button>
+  <p id="pista" class="serif">Toca el corazón</p>
+</section>
+
+<section id="escena" hidden>
+  <svg id="corazon-chico" class="lat" viewBox="0 0 100 90" aria-hidden="true"><path fill="url(#g)" d="M50 88C20 62 4 46 4 28 4 14 15 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c13 0 24 10 24 24 0 18-16 34-46 60z"/></svg>
+  <p id="mensaje" class="serif"></p>
+  <p id="firma" class="serif"></p>
+  <div id="extras">
+    <div id="contador" hidden><p id="cuenta-t" class="serif"></p><div id="cajas"></div></div>
+    <div id="secciones"></div>
+  </div>
+</section>
+
+<button id="musica" type="button" hidden>⏸ Música</button>
+<div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+
+<script>
+const DEMO = {
+  titulo: "", para: "", toques: 6,
+  dedicatoria: "Contigo mi corazón\nsiempre late más fuerte.",
+  firma: "Con amor", colores: { corazon: "#ff2d55", suave: "#ffc2d1" },
+  cancion: null, nota_de_voz: "", fotos: [], carta: "", linea_tiempo: []
+};
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FORMA = "M50 88C20 62 4 46 4 28 4 14 15 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c13 0 24 10 24 24 0 18-16 34-46 60z";
+
+async function cargar() {
+  try { const r = await fetch("datos.json", { cache: "no-cache" }); if (!r.ok) throw 0; return await r.json(); }
+  catch (e) { return {}; }
+}
+function el(tag, props, ...hijos) { const e = Object.assign(document.createElement(tag), props || {}); hijos.forEach(h => e.append(h)); return e; }
+function fecha(s) { const f = new Date(s + "T00:00:00"); return isNaN(f) ? s : f.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" }); }
+async function escribir(nodo, texto) {
+  if (quieto) { nodo.textContent = texto; return; }
+  for (const ch of texto) { nodo.textContent += ch; await sleep(ch === "\n" ? 500 : 45); }
+}
+
+/* Motor de corazones: chispas al tocar y, después, lluvia continua. */
+function motor(paleta) {
+  const cv = $("lluvia"), cx = cv.getContext("2d"), forma = new Path2D(FORMA);
+  let W, H, ultimo = 0, llueve = false; const lista = [];
+  const medir = () => { const k = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * k; cv.height = H * k; cx.setTransform(k, 0, 0, k, 0, 0); };
+  const color = () => paleta[Math.floor(Math.random() * paleta.length)];
+  const lluvia = inicial => { const s = 10 + Math.random() * 26; return { x: Math.random() * W, y: inicial ? Math.random() * H : -s, s, vx: 0, vy: (quieto ? 18 : 45) + Math.random() * 90 * (quieto ? .4 : 1) + s, ph: Math.random() * 6.28, amp: 12 + Math.random() * 22, a: .35 + Math.random() * .6, col: color(), rot: (Math.random() - .5) * .6, viva: 1 }; };
+  function cuadro(t) {
+    const dt = Math.min((t - ultimo) / 1000, .05); ultimo = t;
+    cx.clearRect(0, 0, W, H);
+    if (llueve) {
+      const meta = Math.round(Math.min(55, Math.max(22, W / 16)) * (quieto ? .5 : 1));
+      if (lista.filter(h => h.lluvia).length < meta && Math.random() < .5) { const h = lluvia(false); h.lluvia = true; lista.push(h); }
+    }
+    for (let i = lista.length - 1; i >= 0; i--) {
+      const h = lista[i];
+      if (h.lluvia) { h.y += h.vy * dt; h.x += Math.sin(t / 900 + h.ph) * h.amp * dt; }
+      else { h.vy += 260 * dt; h.x += h.vx * dt; h.y += h.vy * dt; h.viva -= dt * .9; }
+      if (h.y - h.s > H || h.viva <= 0) { lista.splice(i, 1); continue; }
+      cx.save(); cx.globalAlpha = Math.max(0, h.a * (h.lluvia ? 1 : h.viva)); cx.translate(h.x, h.y); cx.rotate(h.rot + (h.lluvia ? Math.sin(t / 1300 + h.ph) * .25 : 0));
+      cx.scale(h.s / 100, h.s / 100); cx.translate(-50, -45); cx.fillStyle = h.col; cx.fill(forma); cx.restore();
+    }
+    requestAnimationFrame(cuadro);
+  }
+  addEventListener("resize", medir); medir(); requestAnimationFrame(cuadro);
+  return {
+    chispas(x, y, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 120 + Math.random() * 260; lista.push({ x, y, s: 8 + Math.random() * 16, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 140, a: .95, col: color(), rot: (Math.random() - .5) * 1.2, viva: 1 }); } },
+    empezar() { llueve = true; for (let i = 0; i < Math.round(W / 40); i++) { const h = lluvia(true); h.lluvia = true; lista.push(h); } }
+  };
+}
+
+(async () => {
+  const d = Object.assign({}, DEMO, await cargar());
+  const col = Object.assign({}, DEMO.colores, d.colores || {});
+  document.documentElement.style.setProperty("--c", col.corazon);
+  document.documentElement.style.setProperty("--suave", col.suave);
+  document.title = d.para ? "Para " + d.para : "Para ti";
+  $("para").textContent = d.para ? "Para " + d.para : (d.titulo || "");
+  const m = motor([col.corazon, col.corazon, "#ff8fa3", col.suave, "#ffffff"]);
+
+  const c = d.cancion;
+  const audio = c && c.audio ? Object.assign(new Audio(c.audio), { loop: true, preload: "auto" }) : null;
+  let queriaSonar = false;
+  const pausarMusica = () => { if (audio && !audio.paused) { queriaSonar = true; audio.pause(); } };
+  const reanudarMusica = () => { if (audio && queriaSonar) { queriaSonar = false; audio.play().catch(() => {}); } };
+  const botonMusica = $("musica");
+  if (audio) {
+    botonMusica.addEventListener("click", () => { queriaSonar = false; audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
+    audio.addEventListener("play", () => botonMusica.textContent = "⏸ Música");
+    audio.addEventListener("pause", () => botonMusica.textContent = "▶ Música");
+  }
+
+  function contador() {
+    const t0 = d.desde ? new Date(d.desde + "T00:00:00").getTime() : NaN;
+    if (isNaN(t0) || t0 > Date.now()) return;
+    $("contador").hidden = false;
+    $("cuenta-t").textContent = "Llevamos " + (d.desde_texto || "juntos");
+    const nodos = ["días", "horas", "min", "seg"].map(n => { const b = el("b", { textContent: "0" }); $("cajas").append(el("div", { className: "caja" }, b, el("span", { textContent: n }))); return b; });
+    const pon = () => { const ms = Date.now() - t0; [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60].forEach((v, i) => nodos[i].textContent = v); };
+    pon(); setInterval(pon, 1000);
+  }
+
+  function secciones() {
+    const hueco = t => el("div", { className: "hueco", textContent: t });
+    const lista = [];
+    if (d.linea_tiempo && d.linea_tiempo.length) {
+      const ul = el("ul", { className: "linea" });
+      d.linea_tiempo.forEach(h => ul.append(el("li", null, el("small", { textContent: fecha(h.fecha) }), h.texto)));
+      lista.push(["Nuestra historia", ul]);
+    } else if (d.demo) lista.push(["Nuestra historia", hueco("Aquí va la línea de tiempo de la pareja")]);
+
+    if (d.fotos && d.fotos.length) {
+      const tira = el("div", { className: "fotos" });
+      d.fotos.forEach(f => {
+        const o = typeof f === "string" ? { src: f } : f, ruta = o.video || o.src || "";
+        let medio;
+        if (o.video || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(ruta)) {
+          medio = el("video", { src: ruta, poster: o.poster || "", controls: true, playsInline: true, preload: "metadata" });
+          medio.addEventListener("play", pausarMusica); medio.addEventListener("pause", reanudarMusica); medio.addEventListener("ended", reanudarMusica);
+        } else {
+          medio = el("img", { src: ruta, alt: o.texto || "Foto", loading: "lazy" });
+          medio.addEventListener("click", () => { $("lb").firstElementChild.src = ruta; $("lb").classList.add("on"); });
+        }
+        const fig = el("figure", null, medio);
+        if (o.texto) fig.append(el("figcaption", { textContent: o.texto }));
+        tira.append(fig);
+      });
+      lista.push(["Recuerdos", tira]);
+    } else if (d.demo) lista.push(["Recuerdos", hueco("Aquí van las fotos y los videos del cliente")]);
+
+    if (c && (c.titulo || c.audio || c.enlace)) {
+      const info = el("div", null, el("strong", { textContent: c.titulo || "Nuestra canción" }), el("span", { textContent: c.artista || "" }));
+      const acc = el("div", { className: "acc" });
+      if (audio) {
+        const b = el("button", { type: "button", className: "p", textContent: "Escuchar" });
+        b.addEventListener("click", () => audio.paused ? audio.play() : audio.pause());
+        audio.addEventListener("play", () => b.textContent = "Pausar");
+        audio.addEventListener("pause", () => b.textContent = "Escuchar");
+        acc.append(b);
+      }
+      if (c.enlace) acc.append(el("a", { className: "btn", href: c.enlace, target: "_blank", rel: "noopener", textContent: "Escúchala completa" }));
+      info.append(acc);
+      const tarjeta = el("div", { className: "cancion" });
+      if (c.portada) tarjeta.append(el("img", { src: c.portada, alt: "" }));
+      tarjeta.append(info);
+      lista.push(["Una canción para ti", tarjeta]);
+    } else if (d.demo) lista.push(["Una canción para ti", hueco("Aquí va la canción: portada, título y artista")]);
+
+    if (d.nota_de_voz) {
+      const a = el("audio", { src: d.nota_de_voz, controls: true, preload: "none" });
+      a.addEventListener("play", pausarMusica); a.addEventListener("pause", reanudarMusica); a.addEventListener("ended", reanudarMusica);
+      lista.push(["Un mensaje de voz", a]);
+    } else if (d.demo) lista.push(["Un mensaje de voz", hueco("Aquí va el audio que el cliente quiera enviar")]);
+
+    if (d.carta) lista.push(["Una carta para ti", el("div", { className: "carta serif", textContent: d.carta })]);
+    else if (d.demo) lista.push(["Una carta para ti", hueco("Aquí va la carta escrita por el cliente")]);
+
+    lista.forEach(([n, nodo]) => $("secciones").append(el("section", null, el("h2", { className: "serif", textContent: n }), nodo)));
+  }
+
+  /* Toca el corazón: late, crece con cada toque y al final llena la pantalla. */
+  const total = Math.max(2, +d.toques || 6), pistas = ["Toca el corazón", "Otra vez…", "Sigue, no pares", "Casi…", "Uno más"];
+  let n = 0, abierto = false;
+  $("toca").addEventListener("click", async () => {
+    if (abierto) return;
+    n++;
+    const r = $("toca").getBoundingClientRect();
+    m.chispas(r.left + r.width / 2, r.top + r.height / 2, 10);
+    if (navigator.vibrate) navigator.vibrate(n < total ? 25 : [40, 60, 90]);
+    if (n < total) {
+      $("toca").style.setProperty("--s", 1 + n * (2.2 / total));
+      $("pista").textContent = pistas[Math.min(n, pistas.length - 1)];
+      return;
+    }
+    abierto = true;
+    $("pista").style.opacity = 0; $("para").style.opacity = 0;
+    if (audio) { audio.play().catch(() => {}); botonMusica.hidden = false; }
+    m.chispas(innerWidth / 2, innerHeight / 2, 24);
+    $("toca").classList.add("explota");
+    await sleep(quieto ? 50 : 850);
+    $("velo").style.opacity = 1;
+    await sleep(quieto ? 0 : 220);
+    $("intro").hidden = true;
+    document.body.classList.remove("bloqueado");
+    $("escena").hidden = false;
+    scrollTo(0, 0);
+    contador(); secciones(); m.empezar();
+    $("velo").classList.add("fuera"); $("velo").style.opacity = 0;
+    await sleep(quieto ? 0 : 900);
+    await escribir($("mensaje"), d.dedicatoria);
+    if (d.firma) { $("firma").textContent = d.firma; $("firma").style.opacity = 1; }
+    $("extras").classList.add("on");
+  });
+
+  $("lb").addEventListener("click", () => $("lb").classList.remove("on"));
+  addEventListener("keydown", e => { if (e.key === "Escape") $("lb").classList.remove("on"); });
+})();
+</script>
+</body>
+</html>
