@@ -64,7 +64,9 @@
   .suena .ondas i{animation-play-state:running}
   .ondas i:nth-child(2){animation-delay:.15s}.ondas i:nth-child(3){animation-delay:.3s}.ondas i:nth-child(4){animation-delay:.45s}.ondas i:nth-child(5){animation-delay:.6s}
   @keyframes onda{50%{height:32px}}
-  .carta{max-height:58%;overflow:auto;background:#fff6f0;color:#3a2024;border-radius:8px;padding:22px 20px;text-align:left;white-space:pre-line;font-size:1.1rem;line-height:1.65;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .carta{width:100%;flex:none;background:#fff6f0;color:#3a2024;border-radius:8px;padding:24px 22px;text-align:left;white-space:pre-line;font-size:1.12rem;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .cartal{justify-content:flex-start;justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;gap:16px;padding-bottom:44px}
+  .cartal>*{flex:none}
   .sig,.btn{font:600 .95rem "Nunito Sans",sans-serif;color:#fff;background:rgba(255,255,255,.1);border:2px solid var(--c);border-radius:999px;padding:8px 20px;cursor:pointer;text-decoration:none;display:inline-block}
   .final .lat{width:92px}
   @media (prefers-reduced-motion:reduce){.lat,#pista,.disco,.kb,.ondas i{animation:none}#toca{transition-duration:.01s}.sl{animation:none}}
@@ -225,7 +227,7 @@ function motor(paleta) {
   } });
 
   if (d.carta) S.push({ dur: 0, build() {
-    return capa("f1", el("p", { className: "peq serif", textContent: "Una carta para ti" }), el("div", { className: "carta serif", textContent: d.carta }), continuar());
+    return capa("f1 cartal", el("p", { className: "peq serif", textContent: "Una carta para ti" }), el("div", { className: "carta serif", textContent: d.carta }), continuar());
   } });
 
   S.push({ dur: 0, final: true, build() {
