@@ -49,5 +49,42 @@
       "texto": "Brindis de fin de año"
     }
   ],
-  "carta": "Claudia,\n\nSanta me contó que este año fuiste de las personas más queridas de la lista.\n\nQue esta Navidad y cada aniversario nos encuentren juntos.\n\nEsta carta es un ejemplo: aquí irá el texto que escriba cada cliente.\n\nJuan"
+  "carta": "Claudia,\n\nSanta me contó que este año fuiste de las personas más queridas de la lista.\n\nQue esta Navidad y cada aniversario nos encuentren juntos.\n\nEsta carta es un ejemplo: aquí irá el texto que escriba cada cliente.\n\nJuan",
+  "canciones": [
+    {
+      "titulo": "Canción 2 · ejemplo",
+      "artista": "Aquí va la canción 2 que elija el cliente",
+      "portada": "fotos/portada.jpg",
+      "audio": "audio/cancion.mp3",
+      "enlace": ""
+    },
+    {
+      "titulo": "Canción 3 · ejemplo",
+      "artista": "Aquí va la canción 3 que elija el cliente",
+      "portada": "fotos/portada.jpg",
+      "audio": "audio/cancion.mp3",
+      "enlace": ""
+    },
+    {
+      "titulo": "Canción 4 · ejemplo",
+      "artista": "Aquí va la canción 4 que elija el cliente",
+      "portada": "fotos/portada.jpg",
+      "audio": "audio/cancion.mp3",
+      "enlace": ""
+    },
+    {
+      "titulo": "Canción 5 · ejemplo",
+      "artista": "Aquí va la canción 5 que elija el cliente",
+      "portada": "fotos/portada.jpg",
+      "audio": "audio/cancion.mp3",
+      "enlace": ""
+    },
+    {
+      "titulo": "Canción 6 · ejemplo",
+      "artista": "Aquí va la canción 6 que elija el cliente",
+      "portada": "fotos/portada.jpg",
+      "audio": "audio/cancion.mp3",
+      "enlace": ""
+    }
+  ]
 }

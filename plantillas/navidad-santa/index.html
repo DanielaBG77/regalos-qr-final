@@ -62,6 +62,7 @@
   .disco{width:84px;height:84px;border-radius:50%;object-fit:cover;border:6px solid #0b0b12;animation:giro 7s linear infinite;animation-play-state:paused;flex:none}
   .sonando .disco{animation-play-state:running}
   @keyframes giro{to{transform:rotate(360deg)}}
+  .lista{display:flex;flex-direction:column;gap:12px}
   .cancion strong{display:block}
   .cancion button{padding:6px 14px;font-size:.88rem;box-shadow:none;margin-top:8px}
   .carta{background:linear-gradient(#f7ead0,#efdcb4);color:#4a3320;border:3px double #b8892b;border-radius:6px;padding:26px 22px 40px;position:relative;white-space:pre-line;font-size:1.12rem;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -239,6 +240,27 @@ function dibujar() {
       if (c.enlace) info.append(el("br"), el("a", { className: "btn", href: c.enlace, target: "_blank", rel: "noopener", textContent: "Escúchala completa", style: "margin-top:8px;padding:6px 14px;font-size:.88rem;box-shadow:none" }));
       if (c.portada) t.append(el("img", { className: "disco", src: c.portada, alt: "" }));
       t.append(info); sec("Canción", t);
+    }
+    const mas = (d.canciones || []).filter(x => x && (x.titulo || x.audio || x.enlace)).slice(0, 5);   /* hasta 5 canciones más */
+    if (mas.length) {
+      const lista = el("div", { className: "lista" }), pistas = [];
+      mas.forEach(x => {
+        const a = x.audio ? Object.assign(new Audio(x.audio), { preload: "none" }) : null;
+        const t = el("div", { className: "cancion" }), info = el("div", null, el("strong", { textContent: x.titulo || "Otra canción" }), el("span", { textContent: x.artista || "" }));
+        if (a) {
+          pistas.push(a);
+          const b = el("button", { type: "button", textContent: "Escuchar" });
+          b.addEventListener("click", () => a.paused ? a.play().catch(() => {}) : a.pause());
+          a.addEventListener("play", () => { pistas.forEach(o => { if (o !== a) o.pause(); }); pausarMusica(); b.textContent = "Pausar"; t.classList.add("sonando"); });
+          const fin = () => { b.textContent = "Escuchar"; t.classList.remove("sonando"); if (pistas.every(o => o.paused)) reanudarMusica(); };
+          a.addEventListener("pause", fin); a.addEventListener("ended", fin);
+          info.append(el("br"), b);
+        }
+        if (x.enlace) info.append(el("br"), el("a", { className: "btn", href: x.enlace, target: "_blank", rel: "noopener", textContent: "Escúchala completa", style: "margin-top:8px;padding:6px 14px;font-size:.88rem;box-shadow:none" }));
+        if (x.portada) t.append(el("img", { className: "disco", src: x.portada, alt: "" }));
+        t.append(info); lista.append(t);
+      });
+      sec("Más canciones", lista);
     }
     if (d.carta) sec("Una carta de Santa", el("div", { className: "carta serif", textContent: d.carta }));
   }
