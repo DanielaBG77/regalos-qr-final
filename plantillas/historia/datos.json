@@ -1,0 +1,71 @@
+{
+  "plantilla": "historia",
+  "nombre_plantilla": "Historia",
+  "toques": 6,
+  "para": "María",
+  "dedicatoria": "Contigo mi corazón\nsiempre late más fuerte.",
+  "firma": "Con amor, Juan",
+  "desde": "2024-05-20",
+  "desde_texto": "juntos",
+  "colores": {
+    "corazon": "#ff2d55",
+    "suave": "#ffc2d1"
+  },
+  "cancion": {
+    "titulo": "Música de ejemplo",
+    "artista": "Aquí va la canción que elija el cliente",
+    "portada": "fotos/portada.jpg",
+    "audio": "audio/cancion.mp3",
+    "enlace": ""
+  },
+  "nota_de_voz": "audio/voz.mp3",
+  "fotos": [
+    {
+      "src": "fotos/01.jpg",
+      "texto": "Nuestro primer viaje"
+    },
+    {
+      "src": "fotos/02.jpg",
+      "texto": "Una tarde cualquiera"
+    },
+    {
+      "video": "videos/ejemplo.mp4",
+      "texto": "Un video de ustedes"
+    },
+    {
+      "src": "fotos/03.jpg",
+      "texto": "Ese día que reímos sin parar"
+    },
+    {
+      "src": "fotos/04.jpg",
+      "texto": "Tu sonrisa favorita"
+    },
+    {
+      "src": "fotos/05.jpg",
+      "texto": "Cuando nos perdimos y fue lo mejor"
+    },
+    {
+      "src": "fotos/06.jpg",
+      "texto": "Seguimos sumando días"
+    }
+  ],
+  "linea_tiempo": [
+    {
+      "fecha": "2024-05-20",
+      "texto": "El día que empezó todo"
+    },
+    {
+      "fecha": "2024-08-15",
+      "texto": "Nuestro primer viaje juntos"
+    },
+    {
+      "fecha": "2025-02-14",
+      "texto": "Nuestro primer San Valentín"
+    },
+    {
+      "fecha": "2025-12-24",
+      "texto": "Una Navidad que no olvidaremos"
+    }
+  ],
+  "carta": "María,\n\nEscribo estas líneas para decirte lo que a veces me cuesta decir en voz alta.\n\nGracias por estar en los días buenos y por quedarte en los difíciles. Contigo todo se siente más liviano.\n\nEsta carta es un ejemplo: aquí irá el texto que escriba cada cliente.\n\nJuan"
+}

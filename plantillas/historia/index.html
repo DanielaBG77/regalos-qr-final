@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Para ti</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Nunito+Sans:wght@400;600&display=swap">
+<style>
+  :root{--c:#ff2d55;--suave:#ffc2d1;--fondo:#14030b;
+    box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;min-height:100svh;overflow:hidden;color:#fff;background:linear-gradient(#14030b,#2b0816 65%,#3a0a1d);background-attachment:fixed;font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.5}
+  .serif{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500}
+  #lluvia{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+  #velo{position:fixed;inset:0;background:var(--c);opacity:0;pointer-events:none;z-index:8;transition:opacity .2s}
+  #velo.fuera{transition:opacity 1.2s}
+  /* Entrada: el corazón que late */
+  #intro{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:14px 18px}
+  #para{margin:0;font-size:1.2rem;opacity:.85;transition:opacity .4s}
+  #toca{background:none;border:0;padding:0;cursor:pointer;width:min(46vw,200px);transform:scale(var(--s,1));transition:transform .45s cubic-bezier(.3,1.6,.5,1);-webkit-tap-highlight-color:transparent;position:relative;z-index:6}
+  #toca:focus-visible{outline:3px solid #fff;outline-offset:10px;border-radius:50%}
+  #toca.explota{transition:transform 1s cubic-bezier(.7,0,1,.6);transform:scale(70)}
+  .lat{display:block;width:100%;animation:latido 1.15s ease-in-out infinite;filter:drop-shadow(0 0 22px var(--c))}
+  @keyframes latido{0%,60%,100%{transform:scale(1)}12%{transform:scale(1.14)}26%{transform:scale(1.02)}38%{transform:scale(1.1)}}
+  #pista{margin:0;font-size:1.5rem;animation:pista 1.15s ease-in-out infinite;transition:opacity .4s}
+  @keyframes pista{50%{opacity:.45}}
+  /* Historia en pantalla completa, como stories */
+  #historia{position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:center}
+  #marco{position:relative;width:min(100vw,440px);height:min(100svh,860px);overflow:hidden;background:var(--fondo);outline:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  @media (min-width:600px){#marco{border-radius:24px;box-shadow:0 20px 80px rgba(0,0,0,.6)}}
+  #barras{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;gap:4px;z-index:4}
+  .barra{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+  .barra i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+  #cab{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;z-index:4;font-size:.95rem;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  #cab span{display:flex;align-items:center;gap:8px}
+  #cab svg{width:22px}
+  #musica{font:600 .85rem "Nunito Sans",sans-serif;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 12px;cursor:pointer}
+  #lamina{position:absolute;inset:0}
+  .sl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:84px 26px 70px;text-align:center;animation:entra .5s ease-out}
+  @keyframes entra{from{opacity:0;transform:scale(.97)}}
+  .f1{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 55%,var(--fondo)),var(--fondo) 72%)}
+  .f2{background:linear-gradient(160deg,var(--fondo),color-mix(in srgb,var(--c) 42%,var(--fondo)))}
+  .f3{background:radial-gradient(circle at 20% 85%,color-mix(in srgb,var(--c) 48%,var(--fondo)),var(--fondo) 66%)}
+  .peq{margin:0;font-size:1.15rem;opacity:.85}
+  .gran{font:500 clamp(4.2rem,22vw,6.4rem)/1 "Playfair Display",Georgia,serif;font-style:italic;color:var(--suave);font-variant-numeric:tabular-nums;text-shadow:0 0 30px var(--c)}
+  .live{margin:0;opacity:.8;font-size:1rem;font-variant-numeric:tabular-nums}
+  .fecha{font-size:clamp(2rem,10vw,2.8rem);line-height:1.15;margin:0;color:var(--suave)}
+  .texto{font-size:clamp(1.3rem,6vw,1.7rem);line-height:1.35;margin:0;white-space:pre-line}
+  .foto{padding:0;background:#000}
+  .foto img,.foto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .kb{animation:kb var(--dur,5s) ease-out forwards}
+  @keyframes kb{to{transform:scale(1.14) translate(-1.5%,-1%)}}
+  .pie{position:absolute;left:0;right:0;bottom:0;padding:90px 22px 44px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:1.35rem;text-align:center}
+  .disco{width:min(62%,250px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#0d0d0d 0 2px,#1d1d1d 3px 4px);display:grid;place-items:center;animation:gira 6s linear infinite;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+  .disco img,.disco b{width:38%;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--c)}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  #marco.pausa .kb,#marco.pausa .disco,#marco.pausa .ondas i{animation-play-state:paused}
+  .vozb{width:104px;height:104px;border-radius:50%;border:3px solid var(--suave);background:rgba(255,255,255,.08);color:#fff;font-size:2.2rem;cursor:pointer;box-shadow:0 0 34px color-mix(in srgb,var(--c) 70%,transparent)}
+  .vozb:focus-visible,.sig:focus-visible,.btn:focus-visible,#musica:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .ondas{display:flex;gap:5px;align-items:center;height:34px}
+  .ondas i{width:5px;height:8px;border-radius:3px;background:var(--suave);animation:onda .9s ease-in-out infinite;animation-play-state:paused}
+  .suena .ondas i{animation-play-state:running}
+  .ondas i:nth-child(2){animation-delay:.15s}.ondas i:nth-child(3){animation-delay:.3s}.ondas i:nth-child(4){animation-delay:.45s}.ondas i:nth-child(5){animation-delay:.6s}
+  @keyframes onda{50%{height:32px}}
+  .carta{max-height:58%;overflow:auto;background:#fff6f0;color:#3a2024;border-radius:8px;padding:22px 20px;text-align:left;white-space:pre-line;font-size:1.1rem;line-height:1.65;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .sig,.btn{font:600 .95rem "Nunito Sans",sans-serif;color:#fff;background:rgba(255,255,255,.1);border:2px solid var(--c);border-radius:999px;padding:8px 20px;cursor:pointer;text-decoration:none;display:inline-block}
+  .final .lat{width:92px}
+  @media (prefers-reduced-motion:reduce){.lat,#pista,.disco,.kb,.ondas i{animation:none}#toca{transition-duration:.01s}.sl{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="g" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ff8fa3"/><stop offset="1" stop-color="#ff2d55"/></radialGradient></defs></svg>
+<canvas id="lluvia" aria-hidden="true"></canvas>
+<div id="velo" aria-hidden="true"></div>
+
+<section id="intro">
+  <p id="para" class="serif"></p>
+  <button id="toca" type="button" aria-label="Toca el corazón">
+    <svg class="lat" viewBox="0 0 100 90" aria-hidden="true"><path fill="url(#g)" d="M50 88C20 62 4 46 4 28 4 14 15 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c13 0 24 10 24 24 0 18-16 34-46 60z"/></svg>
+  </button>
+  <p id="pista" class="serif">Toca el corazón</p>
+</section>
+
+<section id="historia" hidden>
+  <div id="marco" tabindex="0" aria-label="Historia. Toca a la derecha para avanzar y a la izquierda para volver. Mantén presionado para pausar.">
+    <div id="barras"></div>
+    <div id="cab"><span><svg class="lat" viewBox="0 0 100 90" aria-hidden="true"><path fill="url(#g)" d="M50 88C20 62 4 46 4 28 4 14 15 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c13 0 24 10 24 24 0 18-16 34-46 60z"/></svg><b id="quien" class="serif"></b></span><button id="musica" type="button" hidden>♪ Música</button></div>
+    <div id="lamina"></div>
+  </div>
+</section>
+
+<script>
+const DEMO = { para: "", toques: 6, dedicatoria: "Contigo mi corazón\nsiempre late más fuerte.", firma: "Con amor",
+  colores: { corazon: "#ff2d55", suave: "#ffc2d1" }, cancion: null, nota_de_voz: "", fotos: [], carta: "", linea_tiempo: [] };
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FORMA = "M50 88C20 62 4 46 4 28 4 14 15 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c13 0 24 10 24 24 0 18-16 34-46 60z";
+async function cargar() { try { const r = await fetch("datos.json", { cache: "no-cache" }); if (!r.ok) throw 0; return await r.json(); } catch (e) { return {}; } }
+function el(tag, props, ...hijos) { const e = Object.assign(document.createElement(tag), props || {}); hijos.forEach(h => e.append(h)); return e; }
+function fecha(s) { const f = new Date(s + "T00:00:00"); return isNaN(f) ? s : f.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" }); }
+function hace(s) {
+  const a = new Date(s + "T00:00:00"), b = new Date(); if (isNaN(a) || a > b) return "";
+  let m = (b.getFullYear() - a.getFullYear()) * 12 + b.getMonth() - a.getMonth(); if (b.getDate() < a.getDate()) m--;
+  if (m <= 0) { const dd = Math.floor((b - a) / 864e5); return dd > 0 ? "hace " + dd + (dd === 1 ? " día" : " días") : "hoy"; }
+  const y = Math.floor(m / 12), mm = m % 12, p = [];
+  if (y) p.push(y + (y === 1 ? " año" : " años")); if (mm) p.push(mm + (mm === 1 ? " mes" : " meses"));
+  return "hace " + p.join(" y ");
+}
+
+/* Corazones: chispas al tocar y lluvia en la última pantalla. */
+function motor(paleta) {
+  const cv = $("lluvia"), cx = cv.getContext("2d"), forma = new Path2D(FORMA);
+  let W, H, ultimo = 0, llueve = false; const lista = [];
+  const medir = () => { const k = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * k; cv.height = H * k; cx.setTransform(k, 0, 0, k, 0, 0); };
+  const color = () => paleta[Math.floor(Math.random() * paleta.length)];
+  const lluvia = inicial => { const s = 10 + Math.random() * 26; return { lluvia: true, x: Math.random() * W, y: inicial ? Math.random() * H : -s, s, vy: (quieto ? 18 : 45) + Math.random() * (quieto ? 36 : 90) + s, ph: Math.random() * 6.28, amp: 12 + Math.random() * 22, a: .35 + Math.random() * .6, col: color(), rot: (Math.random() - .5) * .6, viva: 1 }; };
+  function cuadro(t) {
+    const dt = Math.min((t - ultimo) / 1000, .05); ultimo = t; cx.clearRect(0, 0, W, H);
+    if (llueve && lista.filter(h => h.lluvia).length < Math.round(Math.min(55, Math.max(22, W / 16)) * (quieto ? .5 : 1)) && Math.random() < .5) lista.push(lluvia(false));
+    for (let i = lista.length - 1; i >= 0; i--) {
+      const h = lista[i];
+      if (h.lluvia) { h.y += h.vy * dt; h.x += Math.sin(t / 900 + h.ph) * h.amp * dt; } else { h.vy += 260 * dt; h.x += h.vx * dt; h.y += h.vy * dt; h.viva -= dt * .9; }
+      if (h.y - h.s > H || h.viva <= 0) { lista.splice(i, 1); continue; }
+      cx.save(); cx.globalAlpha = Math.max(0, h.a * (h.lluvia ? 1 : h.viva)); cx.translate(h.x, h.y); cx.rotate(h.rot + (h.lluvia ? Math.sin(t / 1300 + h.ph) * .25 : 0));
+      cx.scale(h.s / 100, h.s / 100); cx.translate(-50, -45); cx.fillStyle = h.col; cx.fill(forma); cx.restore();
+    }
+    requestAnimationFrame(cuadro);
+  }
+  addEventListener("resize", medir); medir(); requestAnimationFrame(cuadro);
+  return {
+    chispas(x, y, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = 120 + Math.random() * 260; lista.push({ x, y, s: 8 + Math.random() * 16, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 140, a: .95, col: color(), rot: (Math.random() - .5) * 1.2, viva: 1 }); } },
+    empezar() { llueve = true; for (let i = 0; i < Math.round(W / 40); i++) lista.push(lluvia(true)); }
+  };
+}
+
+(async () => {
+  const d = Object.assign({}, DEMO, await cargar());
+  const col = Object.assign({}, DEMO.colores, d.colores || {});
+  document.documentElement.style.setProperty("--c", col.corazon);
+  document.documentElement.style.setProperty("--suave", col.suave);
+  document.title = d.para ? "Para " + d.para : "Para ti";
+  $("para").textContent = d.para ? "Para " + d.para : "";
+  $("quien").textContent = d.para ? "Para " + d.para : "Para ti";
+  const m = motor([col.corazon, col.corazon, "#ff8fa3", col.suave, "#ffffff"]);
+
+  const c = d.cancion;
+  const musica = c && c.audio ? Object.assign(new Audio(c.audio), { loop: true, preload: "auto", volume: .7 }) : null;
+  let musicaPausadaPorMi = false;
+  const silenciar = () => { if (musica && !musica.paused) { musicaPausadaPorMi = true; musica.pause(); } };
+  const reanudar = () => { if (musica && musicaPausadaPorMi) { musicaPausadaPorMi = false; musica.play().catch(() => {}); } };
+  if (musica) {
+    $("musica").addEventListener("click", () => { musicaPausadaPorMi = false; musica.paused ? musica.play().catch(() => {}) : musica.pause(); });
+    musica.addEventListener("play", () => $("musica").textContent = "♪ Música");
+    musica.addEventListener("pause", () => $("musica").textContent = "♪ Pausada");
+  }
+
+  /* ---- Pantallas (cada una es una "story") ---- */
+  const limpiar = []; let idx = -1, vivo = 0;
+  const capa = (clase, ...h) => el("div", { className: "sl " + clase }, ...h);
+  const continuar = (txt) => { const b = el("button", { type: "button", className: "sig", textContent: txt || "Continuar" }); b.addEventListener("click", () => ir(idx + 1)); return b; };
+  async function escribir(nodo, texto, mio) {
+    if (quieto) { nodo.textContent = texto; return; }
+    for (const ch of texto) { if (mio !== vivo) return; nodo.textContent += ch; await sleep(ch === "\n" ? 450 : 42); }
+  }
+  const S = [];
+  const corazon = w => { const h = document.createElementNS("http://www.w3.org/2000/svg", "svg"); h.setAttribute("viewBox", "0 0 100 90"); h.setAttribute("class", "lat"); h.style.width = w + "px"; h.innerHTML = '<path fill="url(#g)" d="' + FORMA + '"/>'; return h; };
+
+  S.push({ dur: 7000, build() {
+    const t = el("p", { className: "texto serif" }), f = el("p", { className: "peq serif", style: "opacity:0;transition:opacity 1s" });
+    const mio = vivo; escribir(t, d.dedicatoria, mio).then(() => { if (mio === vivo) { f.textContent = d.firma || ""; f.style.opacity = 1; } });
+    return capa("f1", corazon(84), t, f);
+  } });
+
+  const t0 = d.desde ? new Date(d.desde + "T00:00:00").getTime() : NaN;
+  if (!isNaN(t0) && t0 <= Date.now()) S.push({ dur: 6500, build() {
+    const dias = Math.floor((Date.now() - t0) / 864e5), num = el("div", { className: "gran", textContent: "0" }), live = el("p", { className: "live" });
+    const pon = () => { const ms = Date.now() - t0; live.textContent = Math.floor(ms / 36e5).toLocaleString("es-CO") + " horas y " + (Math.floor(ms / 6e4) % 60) + " minutos"; };
+    pon(); const id = setInterval(pon, 1000); limpiar.push(() => clearInterval(id));
+    const mio = vivo, ini = performance.now();
+    (function paso(t) { if (mio !== vivo) return; const k = quieto ? 1 : Math.min(1, (t - ini) / 1700); num.textContent = Math.round(dias * (1 - Math.pow(1 - k, 3))).toLocaleString("es-CO"); if (k < 1) requestAnimationFrame(paso); })(ini);
+    return capa("f2", el("p", { className: "peq serif", textContent: "Llevamos" }), num, el("p", { className: "peq serif", textContent: (dias === 1 ? "día " : "días ") + (d.desde_texto || "juntos") }), live);
+  } });
+
+  (d.linea_tiempo || []).forEach((h, i) => S.push({ dur: 5500, build() {
+    return capa(["f3", "f1", "f2"][i % 3], el("p", { className: "fecha serif", textContent: fecha(h.fecha) }), el("p", { className: "texto serif", textContent: h.texto }), el("p", { className: "live", textContent: hace(h.fecha) }));
+  } }));
+
+  (d.fotos || []).forEach(f => {
+    const o = typeof f === "string" ? { src: f } : f, ruta = o.video || o.src || "";
+    const esVideo = o.video || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(ruta);
+    S.push({ dur: esVideo ? 0 : 5500, silencio: !!esVideo, build() {
+      const s = capa("foto");
+      if (esVideo) {
+        const v = el("video", { src: ruta, poster: o.poster || "", playsInline: true, preload: "auto" });
+        v.addEventListener("loadedmetadata", () => { S[idx].dur = Math.min(v.duration * 1000, 40000); });
+        v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+        s.append(v); s.video = v;
+      } else { const i = el("img", { src: ruta, alt: o.texto || "Foto" }); if (!quieto) { i.className = "kb"; i.style.setProperty("--dur", "5.5s"); } s.append(i); }
+      if (o.texto) s.append(el("div", { className: "pie serif", textContent: o.texto }));
+      return s;
+    } });
+  });
+
+  if (c && (c.titulo || c.audio)) S.push({ dur: 8000, build() {
+    const centro = c.portada ? el("img", { src: c.portada, alt: "" }) : el("b");
+    const s = capa("f3", el("div", { className: "disco" }, centro), el("p", { className: "texto serif", textContent: c.titulo || "Nuestra canción" }), el("p", { className: "live", textContent: c.artista || "" }));
+    if (c.enlace) s.append(el("a", { className: "btn", href: c.enlace, target: "_blank", rel: "noopener", textContent: "Escúchala completa" }));
+    return s;
+  } });
+
+  if (d.nota_de_voz) S.push({ dur: 0, silencio: true, build() {
+    const a = el("audio", { src: d.nota_de_voz, preload: "auto" }), b = el("button", { type: "button", className: "vozb", textContent: "▶" }), s = capa("f2");
+    b.setAttribute("aria-label", "Escuchar el mensaje de voz");
+    const ondas = el("div", { className: "ondas" }); for (let i = 0; i < 5; i++) ondas.append(document.createElement("i"));
+    b.addEventListener("click", () => a.paused ? a.play() : a.pause());
+    a.addEventListener("play", () => { b.textContent = "❚❚"; s.classList.add("suena"); });
+    a.addEventListener("pause", () => { b.textContent = "▶"; s.classList.remove("suena"); });
+    a.addEventListener("ended", () => ir(idx + 1));
+    limpiar.push(() => a.pause());
+    s.append(el("p", { className: "texto serif", textContent: "Un mensaje de voz para ti" }), b, ondas, continuar("Seguir"));
+    return s;
+  } });
+
+  if (d.carta) S.push({ dur: 0, build() {
+    return capa("f1", el("p", { className: "peq serif", textContent: "Una carta para ti" }), el("div", { className: "carta serif", textContent: d.carta }), continuar());
+  } });
+
+  S.push({ dur: 0, final: true, build() {
+    const s = capa("f1 final"), h = corazon(92);
+    const r = el("button", { type: "button", className: "sig", textContent: "Verlo otra vez" }); r.addEventListener("click", () => ir(0));
+    s.append(h, el("p", { className: "texto serif", textContent: d.firma || "Con amor" }), r);
+    return s;
+  } });
+
+  /* ---- Reproductor ---- */
+  const marco = $("marco"), lamina = $("lamina"), barras = $("barras");
+  S.forEach(() => barras.append(el("div", { className: "barra" }, document.createElement("i"))));
+  const barra = k => barras.children[k].firstChild;
+  let acum = 0, pausa = false, ult = 0;
+
+  function ir(k) {
+    if (k < 0) k = 0; if (k >= S.length) return;
+    vivo++; limpiar.splice(0).forEach(f => f());
+    idx = k; acum = 0;
+    [...barras.children].forEach((b, i) => { b.firstChild.style.transform = "scaleX(" + (i < k ? 1 : 0) + ")"; b.style.opacity = 1; });
+    const s = S[k], nodo = s.build();
+    lamina.replaceChildren(nodo);
+    S[k].silencio ? silenciar() : reanudar();
+    if (nodo.video) limpiar.push(() => nodo.video.pause());
+    if (s.final) m.empezar();
+  }
+  function cuadro(t) {
+    const dt = ult ? t - ult : 0; ult = t;
+    if (idx >= 0 && !pausa) {
+      const s = S[idx];
+      if (s.dur > 0) { acum += dt; barra(idx).style.transform = "scaleX(" + Math.min(1, acum / s.dur) + ")"; if (acum >= s.dur) ir(idx + 1); }
+      else barra(idx).style.transform = "scaleX(1)", barras.children[idx].style.opacity = .55;
+    }
+    requestAnimationFrame(cuadro);
+  }
+  function pausar(p) { pausa = p; marco.classList.toggle("pausa", p); const v = lamina.querySelector("video"); if (v) p ? v.pause() : v.play().catch(() => {}); }
+
+  let abajo = false, sostenido = false, timer;
+  marco.addEventListener("pointerdown", e => { if (e.target.closest("button,a,audio,.carta")) return; abajo = true; sostenido = false; timer = setTimeout(() => { sostenido = true; pausar(true); }, 250); });
+  marco.addEventListener("pointerup", e => {
+    clearTimeout(timer); if (!abajo) return; abajo = false;
+    if (sostenido) { pausar(false); return; }
+    const r = marco.getBoundingClientRect(); ir(e.clientX - r.left < r.width * .3 ? idx - 1 : idx + 1);
+  });
+  marco.addEventListener("pointercancel", () => { clearTimeout(timer); abajo = false; if (sostenido) pausar(false); });
+  marco.addEventListener("keydown", e => { if (e.key === "ArrowRight") ir(idx + 1); else if (e.key === "ArrowLeft") ir(idx - 1); else if (e.key === " ") { e.preventDefault(); pausar(!pausa); } });
+
+  /* ---- Entrada: toca el corazón ---- */
+  const total = Math.max(2, +d.toques || 6), pistas = ["Toca el corazón", "Otra vez…", "Sigue, no pares", "Casi…", "Uno más"];
+  let n = 0, abierto = false;
+  $("toca").addEventListener("click", async () => {
+    if (abierto) return; n++;
+    const r = $("toca").getBoundingClientRect();
+    m.chispas(r.left + r.width / 2, r.top + r.height / 2, 10);
+    if (navigator.vibrate) navigator.vibrate(n < total ? 25 : [40, 60, 90]);
+    if (n < total) { $("toca").style.setProperty("--s", 1 + n * (2.2 / total)); $("pista").textContent = pistas[Math.min(n, pistas.length - 1)]; return; }
+    abierto = true; $("pista").style.opacity = 0; $("para").style.opacity = 0;
+    if (musica) { musica.play().catch(() => {}); $("musica").hidden = false; }
+    m.chispas(innerWidth / 2, innerHeight / 2, 24);
+    $("toca").classList.add("explota");
+    await sleep(quieto ? 50 : 850);
+    $("velo").style.opacity = 1; await sleep(quieto ? 0 : 220);
+    $("intro").hidden = true; $("historia").hidden = false; marco.focus({ preventScroll: true });
+    ir(0); requestAnimationFrame(cuadro);
+    $("velo").classList.add("fuera"); $("velo").style.opacity = 0;
+  });
+})();
+</script>
+</body>
+</html>
