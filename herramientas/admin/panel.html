@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de administrador</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+  :root{--rojo:#e11d48;--borde:#ecd5da;--fondo:#fdf3f4;--tinta:#2b1a1f;--suave:#7a6168}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
+  main{max-width:780px;margin:0 auto;padding:22px 16px 80px}
+  h1{font:italic 500 2rem "Playfair Display",Georgia,serif;margin:0 0 4px}
+  h2{font:italic 500 1.3rem "Playfair Display",Georgia,serif;margin:0 0 12px}
+  .sub{color:var(--suave);margin:0 0 20px}
+  section{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:18px;margin-bottom:16px}
+  label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+  input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--borde);border-radius:10px;background:#fff;color:inherit}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #f9a8b8;outline-offset:1px}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.fila{grid-template-columns:1fr}}
+  button{font:600 .95rem "Nunito Sans",sans-serif;border-radius:999px;padding:9px 18px;cursor:pointer;border:2px solid var(--rojo);background:#fff;color:var(--rojo)}
+  button.p{background:var(--rojo);color:#fff}
+  button:disabled{opacity:.5;cursor:wait}
+  .ayuda{color:var(--suave);font-size:.85rem;margin:4px 0 0}
+  .item{display:flex;gap:10px;align-items:center;border:1px solid var(--borde);border-radius:12px;padding:8px;margin-top:8px}
+  .item img,.item video,.item .ico{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#f3e3e6;flex:none;display:grid;place-items:center}
+  .item input{flex:1}
+  .item .x{padding:4px 10px;border-width:1px}
+  .caja{border:1px solid var(--borde);border-radius:12px;padding:10px 12px;margin-top:10px;background:#fffafb}
+  #res{display:none;border-color:#86efac;background:#f0fdf4}
+  #res img{width:190px;border:1px solid var(--borde);border-radius:8px;background:#fff}
+  #res .acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  #res a.b{font-weight:600;color:var(--rojo)}
+  pre{white-space:pre-wrap;background:#1f1316;color:#f6e7ea;padding:10px;border-radius:10px;font-size:.8rem;margin:10px 0 0}
+  .err{color:#b91c1c;font-weight:600;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  td,th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--borde)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Panel de administrador</h1>
+  <p class="sub">Crea el regalo de un cliente: sube sus fotos, audios y textos, y te devuelvo el enlace y el QR.</p>
+
+  <form id="f">
+    <section>
+      <h2>1. Datos del regalo</h2>
+      <label for="plantilla">Plantilla</label><select id="plantilla" name="plantilla" required></select>
+      <div class="fila">
+        <div><label for="para">Nombre de quien lo recibe</label><input id="para" name="para" placeholder="Ana" required></div>
+        <div data-k="firma"><label for="firma">Firma (quien lo regala)</label><input id="firma" name="firma" placeholder="Con amor, Pedro"></div>
+      </div>
+      <label for="mensaje" id="lmensaje">Dedicatoria</label><textarea id="mensaje" name="mensaje" placeholder="El mensaje principal"></textarea>
+      <label data-k="santa" hidden><input type="checkbox" name="voz_santa" value="1" checked style="width:auto"> Generar la voz de Santa con este mensaje (tarda un poco)</label>
+      <div class="fila">
+        <div data-k="desde"><label for="desde">Fecha en que empezó (contador)</label><input type="date" id="desde" name="desde"></div>
+        <div data-k="desde"><label for="desde_texto">Texto del contador</label><input id="desde_texto" name="desde_texto" placeholder="juntos"></div>
+        <div data-k="hasta"><label for="hasta">Fecha de la cuenta regresiva</label><input type="date" id="hasta" name="hasta"></div>
+        <div data-k="hasta"><label for="hasta_texto">Texto de la cuenta regresiva</label><input id="hasta_texto" name="hasta_texto" placeholder="para Nochebuena"></div>
+      </div>
+    </section>
+
+    <section data-k="fotos">
+      <h2>2. Fotos y videos</h2>
+      <input type="file" id="archivos" accept="image/*,video/*" multiple>
+      <p class="ayuda">Salen en el orden de la lista. Puedes agregar más veces. Formatos: JPG, PNG, WEBP, MP4 (las fotos HEIC del iPhone conviértelas a JPG).</p>
+      <div id="lista-fotos"></div>
+    </section>
+
+    <section data-k="cancion">
+      <h2>3. Canción principal</h2>
+      <div id="c0"></div>
+    </section>
+
+    <section data-k="canciones">
+      <h2>4. Canciones extra <span class="ayuda">(hasta 5)</span></h2>
+      <div id="extras"></div>
+      <button type="button" id="mas-extra" style="margin-top:10px">+ Agregar canción</button>
+    </section>
+
+    <section data-k="nota_de_voz">
+      <h2>5. Nota de voz</h2>
+      <input type="file" name="voz" accept="audio/*">
+    </section>
+
+    <section data-k="linea_tiempo">
+      <h2>6. Línea de tiempo</h2>
+      <div id="tl"></div>
+      <button type="button" id="mas-tl" style="margin-top:10px">+ Agregar momento</button>
+    </section>
+
+    <section data-k="carta">
+      <h2>7. Carta</h2>
+      <textarea name="carta" style="min-height:160px" placeholder="El texto de la carta"></textarea>
+    </section>
+
+    <section data-k="sorpresa">
+      <h2>8. Sorpresa para rascar</h2>
+      <label>Mensaje secreto</label><input name="sorpresa_texto" placeholder="Eres mi lugar favorito en el mundo">
+      <label>Título (opcional)</label><input name="sorpresa_titulo" placeholder="Rasca para descubrir">
+      <label>Foto secreta (opcional)</label><input type="file" name="sorpresa_foto" accept="image/*">
+    </section>
+
+    <section data-k="pregunta">
+      <h2>9. Pregunta final</h2>
+      <label>Pregunta</label><input name="pregunta_texto" placeholder="¿Quieres ser mi novia?">
+      <div class="fila">
+        <div><label>WhatsApp de quien regala (con 57)</label><input name="pregunta_whatsapp" inputmode="numeric" placeholder="573001234567"></div>
+        <div><label>Mensaje que se envía al decir Sí</label><input name="pregunta_mensaje_si" placeholder="Dije que sí. Te quiero."></div>
+      </div>
+    </section>
+
+    <button class="p" id="crear" type="submit">Crear regalo</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+
+  <section id="res" aria-live="polite" style="margin-top:18px">
+    <h2>Listo, el regalo está creado</h2>
+    <img id="qr" alt="Código QR del regalo">
+    <p><b>Enlace:</b> <a id="url" class="b" target="_blank" rel="noopener"></a></p>
+    <p class="ayuda" id="aviso"></p>
+    <div class="acc">
+      <button type="button" id="ver">Ver aquí (antes de publicar)</button>
+      <button type="button" class="p" id="pub">Publicar en GitHub</button>
+      <button type="button" id="copiar">Copiar enlace</button>
+      <a class="b" id="bajar" download="qr.png">Descargar QR</a>
+    </div>
+    <pre id="log" hidden></pre>
+  </section>
+
+  <section style="margin-top:18px">
+    <h2>Pedidos anteriores</h2>
+    <table><thead><tr><th>Código</th><th>Para</th><th>Plantilla</th><th></th></tr></thead><tbody id="pedidos"></tbody></table>
+  </section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
+let plantillas = [], fotos = [], codigo = "";
+
+function bloqueCancion(pref) {
+  return `<div><div class="fila"><div><label>Título</label><input name="${pref}titulo"></div><div><label>Artista</label><input name="${pref}artista"></div></div>
+  <div class="fila"><div><label>Archivo de audio (mp3)</label><input type="file" name="${pref}audio" accept="audio/*"></div><div><label>Portada (imagen)</label><input type="file" name="${pref}portada" accept="image/*"></div></div>
+  <label>O un enlace (Spotify, YouTube…)</label><input name="${pref}enlace" placeholder="https://"></div>`;
+}
+$("#c0").append(el(bloqueCancion("cancion_")));
+
+function aplicar() {
+  const p = plantillas.find(x => x.id === $("#plantilla").value), k = p ? p.claves : [];
+  document.querySelectorAll("[data-k]").forEach(n => n.hidden = !k.includes(n.dataset.k));
+  $("#lmensaje").textContent = k.includes("santa") ? "Mensaje de Santa (empieza con “¡Jo, jo, jo!”)" : "Dedicatoria";
+}
+function pintarFotos() {
+  const c = $("#lista-fotos"); c.replaceChildren();
+  fotos.forEach((f, i) => {
+    const esV = f.file.type.startsWith("video/"), url = URL.createObjectURL(f.file);
+    const it = el(`<div class="item">${esV ? `<video src="${url}" muted></video>` : `<img src="${url}" alt="">`}<input placeholder="Frase para ${esV ? "este video" : "esta foto"} (opcional)"><button type="button" class="x" aria-label="Quitar">✕</button></div>`);
+    const inp = it.querySelector("input"); inp.value = f.texto; inp.oninput = () => f.texto = inp.value;
+    it.querySelector("button").onclick = () => { fotos.splice(i, 1); pintarFotos(); };
+    c.append(it);
+  });
+}
+$("#archivos").onchange = e => { [...e.target.files].forEach(file => fotos.push({ file, texto: "" })); e.target.value = ""; pintarFotos(); };
+
+let nExtra = 0;
+$("#mas-extra").onclick = () => {
+  if (nExtra >= 5) return;
+  nExtra++; const b = el(`<div class="caja"><b>Canción ${nExtra + 1}</b></div>`); b.append(el(bloqueCancion("extra" + nExtra + "_")));
+  $("#extras").append(b); if (nExtra >= 5) $("#mas-extra").hidden = true;
+};
+$("#mas-tl").onclick = () => $("#tl").append(el(`<div class="item"><input type="date" name="tl_fecha" style="max-width:170px"><input name="tl_texto" placeholder="Lo que pasó ese día"><button type="button" class="x" aria-label="Quitar">✕</button></div>`));
+$("#tl").onclick = e => { if (e.target.classList.contains("x")) e.target.closest(".item").remove(); };
+
+$("#f").onsubmit = async e => {
+  e.preventDefault(); $("#err").textContent = ""; $("#crear").disabled = true; $("#crear").textContent = "Creando…";
+  const fd = new FormData($("#f"));
+  fotos.forEach(f => { fd.append("fotos", f.file); fd.append("fotos_texto", f.texto); });
+  try {
+    const r = await fetch("/api/crear", { method: "POST", body: fd }), d = await r.json();
+    if (!r.ok) throw new Error(d.error || "No se pudo crear el regalo.");
+    codigo = d.codigo; $("#res").style.display = "block"; $("#log").hidden = true;
+    $("#url").textContent = $("#url").href = d.url; $("#aviso").textContent = d.aviso || "";
+    $("#qr").src = $("#bajar").href = "/sitio/pedidos/" + codigo + "/qr.png?" + Date.now();
+    $("#bajar").download = "qr-" + codigo + ".png"; $("#res").scrollIntoView({ behavior: "smooth" }); listar();
+  } catch (er) { $("#err").textContent = er.message; }
+  $("#crear").disabled = false; $("#crear").textContent = "Crear regalo";
+};
+$("#ver").onclick = () => open("/sitio/pedidos/" + codigo + "/", "_blank");
+$("#copiar").onclick = () => navigator.clipboard.writeText($("#url").textContent);
+$("#pub").onclick = async () => {
+  $("#pub").disabled = true; $("#pub").textContent = "Publicando…";
+  const r = await fetch("/api/publicar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ codigo }) }), d = await r.json();
+  $("#log").hidden = false; $("#log").textContent = (d.ok ? "Publicado. En 1 o 2 minutos el enlace ya funciona.\n\n" : "No se pudo publicar:\n\n") + d.log;
+  $("#pub").disabled = false; $("#pub").textContent = "Publicar en GitHub";
+};
+async function listar() {
+  const l = await (await fetch("/api/pedidos")).json();
+  $("#pedidos").replaceChildren(...l.map(p => el(`<tr><td>${p.codigo}</td><td></td><td></td><td><a href="/sitio/pedidos/${p.codigo}/" target="_blank">Ver</a> · <a href="${p.url}" target="_blank" rel="noopener">Público</a></td></tr>`)));
+  [...$("#pedidos").children].forEach((tr, i) => { tr.children[1].textContent = l[i].para; tr.children[2].textContent = l[i].plantilla; });
+}
+(async () => {
+  plantillas = await (await fetch("/api/plantillas")).json();
+  $("#plantilla").replaceChildren(...plantillas.map(p => { const o = document.createElement("option"); o.value = p.id; o.textContent = p.nombre; return o; }));
+  $("#plantilla").onchange = aplicar; aplicar(); listar();
+})();
+</script>
+</body>
+</html>
