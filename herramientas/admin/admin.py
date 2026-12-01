@@ -97,8 +97,10 @@ def crear():
         (ROOT / carpeta).mkdir(parents=True)
         # Copiar también los recursos estáticos de la plantilla (fotos, portadas, etc.).
         # datos.json se genera de nuevo con la personalización del pedido.
+        # Amor conserva sus fotos y discos de base; las demás plantillas no arrastran su contenido de ejemplo.
+        ignorar = ["datos.json"] if pid == "amor" else ["datos.json", "fotos", "audio", "videos", "discos"]
         shutil.copytree(carpeta_plantilla, ROOT / carpeta, dirs_exist_ok=True,
-                        ignore=shutil.ignore_patterns("datos.json"))
+                        ignore=shutil.ignore_patterns(*ignorar))
         d = {k: v for k, v in base.items() if k != "demo"}
         d["para"] = f.get("para", "").strip()
         if "titulo" in base:
