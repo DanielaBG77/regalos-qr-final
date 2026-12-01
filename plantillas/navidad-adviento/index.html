@@ -177,7 +177,11 @@ function luces() {
   $("modal").addEventListener("click", e => { if (e.target.id === "modal") cerrar(); });
   addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
 
-  const items = (d.fotos || []).slice(0, 31).map(f => typeof f === "string" ? { src: f } : f), n = items.length;
+  const items = (d.fotos || []).slice(0, 31).map(f => typeof f === "string" ? { src: f } : f);
+  /* Siempre se muestran 31 puertas (o las que indique "puertas" en datos.json). Las que no tienen foto o video del cliente traen una frase navideña. */
+  const total = Math.min(31, Math.max(items.length, +d.puertas || 31)), n = total;
+  const FRASES = ["Que hoy tu corazón se llene de luz.", "Un abrazo enorme de parte de Santa.", "Hoy toca chocolate caliente y una buena película.", "Eres un regalo en mi vida.", "Que la magia de la Navidad te acompañe.", "Respira, sonríe y disfruta el momento.", "Hoy es un buen día para dar gracias.", "Nunca dejes de creer en la magia.", "Tu sonrisa ilumina más que todas las lucecitas.", "Pide un deseo: la Navidad los escucha.", "Comparte algo rico con quien quieres.", "Cada día contigo es un regalo."];
+  const frases = Array.isArray(d.frases) && d.frases.length ? d.frases : FRASES;
   const anio = d.hasta ? +d.hasta.slice(0, 4) : new Date().getFullYear();
   const abierta = i => !d.diario || Date.now() >= new Date(anio, 11, i + 1).getTime();   /* "diario": una puerta por día desde el 1 de diciembre */
 
@@ -192,7 +196,7 @@ function luces() {
       if (!abierta(i)) { b.classList.add("bloq"); b.append(el("span", { className: "cand", textContent: "🔒" })); }
       b.addEventListener("click", async () => {
         if (!abierta(i)) return aviso("Esta puerta se abre el " + (i + 1) + " de diciembre");
-        const o = items[i], ruta = o.video || o.src || "";
+        const o = items[i] || { texto: frases[(i - items.length) % frases.length] }, ruta = o.video || o.src || "";
         b.classList.add("gira"); await sleep(quieto ? 0 : 420);
         const nodos = [el("span", { className: "dia", textContent: "Día " + (i + 1) })];
         if (o.video || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(ruta)) {
