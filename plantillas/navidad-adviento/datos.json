@@ -1,0 +1,71 @@
+{
+  "plantilla": "navidad-adviento",
+  "nombre_plantilla": "Navidad · Calendario",
+  "demo": true,
+  "titulo": "Tu calendario de Navidad",
+  "para": "Valentina",
+  "dedicatoria": "Cada puerta guarda un recuerdo nuestro.\nÁbrelas con calma: son para ti.",
+  "firma": "Con cariño, Mateo",
+  "hasta": "2026-12-25",
+  "hasta_texto": "Faltan para Navidad",
+  "diario": false,
+  "cancion": {
+    "titulo": "Música de ejemplo",
+    "artista": "Aquí va la canción que elija el cliente",
+    "portada": "fotos/portada.jpg",
+    "audio": "audio/cancion.mp3",
+    "enlace": ""
+  },
+  "nota_de_voz": "audio/voz.mp3",
+  "fotos": [
+    {
+      "src": "fotos/01.jpg",
+      "texto": "Nuestra primera Navidad"
+    },
+    {
+      "src": "fotos/02.jpg",
+      "texto": "Armando el árbol"
+    },
+    {
+      "video": "videos/ejemplo.mp4",
+      "texto": "Un video de ustedes"
+    },
+    {
+      "src": "fotos/03.jpg",
+      "texto": "Copos y chocolate"
+    },
+    {
+      "src": "fotos/04.jpg",
+      "texto": "Regalos y risas"
+    },
+    {
+      "src": "fotos/05.jpg",
+      "texto": "Nochebuena juntos"
+    },
+    {
+      "src": "fotos/06.jpg",
+      "texto": "Brindis de fin de año"
+    },
+    {
+      "src": "fotos/07.jpg",
+      "texto": "El muñeco de nieve"
+    },
+    {
+      "src": "fotos/08.jpg",
+      "texto": "Las medias en la chimenea"
+    },
+    {
+      "src": "fotos/09.jpg",
+      "texto": "Campanas de Navidad"
+    },
+    {
+      "src": "fotos/10.jpg",
+      "texto": "Galletas recién hechas"
+    },
+    {
+      "src": "fotos/11.jpg",
+      "texto": "Una vela encendida"
+    }
+  ],
+  "carta": "Valentina,\n\nCada puerta de este calendario es un momento que quise guardar contigo.\n\nQue esta Navidad nos encuentre juntos, con la mesa llena y el corazón tranquilo.\n\nEsta carta es un ejemplo: aquí irá el texto que escriba cada cliente.\n\nMateo"
+}

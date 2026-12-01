@@ -26,6 +26,7 @@
   .cover.latidos{background-color:#3a0a1d!important;background-image:radial-gradient(4px 4px at 20px 30px,#ff8fa3,transparent),radial-gradient(5px 5px at 90px 95px,#ff2d55,transparent),radial-gradient(3px 3px at 150px 55px,#ffc2d1,transparent),radial-gradient(3px 3px at 60px 10px,#fff,transparent)!important;background-size:160px 120px;animation:cae 5s linear infinite}
   @keyframes cae{to{background-position:0 120px}}
   .cover.nieve{background-color:#0d2a1d!important;background-image:radial-gradient(3px 3px at 20px 30px,#fff,transparent),radial-gradient(4px 4px at 90px 95px,#fff,transparent),radial-gradient(2.5px 2.5px at 150px 55px,#f5c542,transparent),radial-gradient(3px 3px at 60px 10px,#fff,transparent)!important;background-size:160px 120px;animation:cae 6s linear infinite}
+  .cover.luces{background-color:#fff!important;background-image:radial-gradient(3px 3px at 20px 30px,#b9d8f2,transparent),radial-gradient(4px 4px at 90px 95px,#b9d8f2,transparent),radial-gradient(3px 3px at 150px 55px,#b9d8f2,transparent),radial-gradient(3.5px 3.5px at 60px 10px,#b9d8f2,transparent),linear-gradient(90deg,#e63946 0 12%,#f4b400 12% 24%,#2a9d5c 24% 36%,#3a86ff 36% 48%,#e63946 48% 60%,#f4b400 60% 72%,#2a9d5c 72% 84%,#3a86ff 84% 100%)!important;background-size:160px 120px,160px 120px,160px 120px,160px 120px,100% 8px;background-repeat:repeat,repeat,repeat,repeat,no-repeat;background-position:0 0,0 0,0 0,0 0,0 0;animation:cae 6s linear infinite}
   @media (prefers-reduced-motion:reduce){.cover.noche,.cover.latidos,.cover.nieve{animation-duration:14s}}
   .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
   h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:1.4rem;margin:0}
@@ -74,7 +75,10 @@
       demo: "plantillas/navidad-arbol/", disponible: true },
     { id: "navidad-santa", nombre: "Navidad · Santa", emoji: "🎅", fondo: "#0d2a1d", clase: "nieve",
       texto: "Santa llega en su trineo con los renos, se baja y te dice tu mensaje con la voz que elijas. Después te entrega un regalo con tus fotos, canción y carta.",
-      demo: "plantillas/navidad-santa/", disponible: true }
+      demo: "plantillas/navidad-santa/", disponible: true },
+    { id: "navidad-adviento", nombre: "Navidad · Calendario", emoji: "🎁", fondo: "#ffffff", clase: "luces",
+      texto: "Fondo blanco con lucecitas y nieve. Un calendario de adviento con una puerta por recuerdo, cuenta regresiva a Navidad y una carta en la puerta de Nochebuena.",
+      demo: "plantillas/navidad-adviento/", disponible: true }
   ];
 
   const cont = document.getElementById("catalogo");

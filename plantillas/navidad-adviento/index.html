@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu calendario de Navidad</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Nunito+Sans:wght@400;600&display=swap">
+<style>
+  :root{--rojo:#c8102e;--verde:#165b33;--oro:#c9971c;--tinta:#26343a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;min-height:100svh;color:var(--tinta);background:#fff linear-gradient(#fff 82%,#eef6fd);background-attachment:fixed;font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+  .serif{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500}
+  #nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  #luces{position:absolute;top:env(safe-area-inset-top,0px);left:0;width:100%;height:96px;pointer-events:none;z-index:4}
+  .foco{animation:luz 1.5s ease-in-out infinite alternate}
+  @keyframes luz{from{opacity:.5}to{opacity:1;filter:drop-shadow(0 0 5px var(--c))}}
+  main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:96px 18px 90px}
+  #intro{min-height:calc(100svh - 96px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;transition:opacity .7s}
+  #intro.fuera{opacity:0}
+  h1{font-size:clamp(2rem,8.5vw,3rem);line-height:1.15;margin:0;color:var(--verde)}
+  #para{margin:0;font-size:1.2rem;color:var(--rojo)}
+  button,.btn{font:600 1rem "Nunito Sans",sans-serif;color:var(--rojo);background:#fff;border:2px solid var(--rojo);border-radius:999px;padding:11px 26px;cursor:pointer;text-decoration:none;display:inline-block}
+  button:focus-visible,.btn:focus-visible{outline:3px solid #7fb3e6;outline-offset:3px}
+  #abrir{margin-top:18px}
+  #mensaje{font-size:1.3rem;text-align:center;white-space:pre-line;margin:6px 0 0;color:var(--verde)}
+  #firma{text-align:center;margin:6px 0 0;color:var(--rojo);opacity:0;transition:opacity 1s}
+  #cuenta{margin:26px 0 8px;text-align:center}
+  #cuenta-t{margin:0 0 8px;font-size:1.1rem;color:var(--verde)}
+  .cajas{display:flex;justify-content:center;gap:10px}
+  .cajas div{min-width:68px;padding:10px 6px;border:2px solid var(--verde);border-radius:14px;background:#fff;box-shadow:0 4px 12px rgba(22,91,51,.12)}
+  .cajas b{display:block;font:600 1.6rem "Playfair Display",Georgia,serif;color:var(--rojo)}
+  .cajas small{color:var(--tinta);opacity:.7}
+  h2{font-size:1.45rem;margin:0 0 6px;color:var(--verde)}
+  .ayuda{margin:0 0 14px;opacity:.7;font-size:.92rem}
+  #calendario{opacity:0;transition:opacity 1.2s;margin-top:30px}
+  #calendario.on{opacity:1}
+  .puertas{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+  .puerta{position:relative;aspect-ratio:3/4;padding:0;border:0;border-radius:10px 10px 4px 4px;color:var(--oro);background:linear-gradient(160deg,#c8102e,#8e0b21);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 5px 12px rgba(0,0,0,.18);transform-origin:left center;transition:transform .45s,opacity .3s}
+  .puerta:nth-child(even){background:linear-gradient(160deg,#1d7a45,#0f4b2a)}
+  .puerta .num{font:italic 500 1.7rem "Playfair Display",Georgia,serif;color:#ffe08a;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .puerta::after{content:"";position:absolute;right:9px;top:50%;width:7px;height:7px;border-radius:50%;background:#ffe08a}
+  .puerta.gira{transform:perspective(420px) rotateY(-100deg)}
+  .puerta.vista{background:#fff;box-shadow:inset 0 0 0 2px #e4d6a8}
+  .puerta.vista .num{color:var(--oro);text-shadow:none;opacity:.6}
+  .puerta.vista::after{content:"✓";background:none;color:var(--verde);width:auto;height:auto;font-size:.9rem;right:7px;top:6px;transform:none}
+  .puerta.bloq{opacity:.55}
+  .cand{position:absolute;left:6px;bottom:5px;font-size:.8rem}
+  #final{margin-top:18px;display:block;width:100%;padding:14px;border-radius:14px;color:#fff;background:linear-gradient(160deg,var(--rojo),#8e0b21);border:0;font-size:1.05rem;box-shadow:0 5px 14px rgba(200,16,46,.3)}
+  #extras{display:flex;flex-direction:column;gap:30px;margin-top:34px;opacity:0;transition:opacity 1.2s}
+  #extras.on{opacity:1}
+  .cancion{display:flex;gap:14px;align-items:center;background:#f4f9ff;border:1px solid #cfe2f5;border-radius:16px;padding:12px}
+  .disco{width:84px;height:84px;border-radius:50%;object-fit:cover;border:6px solid #1c2530;animation:giro 7s linear infinite;animation-play-state:paused;flex:none}
+  .sonando .disco{animation-play-state:running}
+  @keyframes giro{to{transform:rotate(360deg)}}
+  .cancion strong{display:block}
+  .cancion button{padding:6px 14px;font-size:.88rem;margin-top:8px}
+  audio{width:100%}
+  #modal{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(18,50,36,.72)}
+  #modal.on{display:flex}
+  .tarjeta{background:#fff;border-radius:18px;max-width:440px;width:100%;max-height:92svh;overflow:auto;padding:18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:sube .35s ease-out}
+  @keyframes sube{from{transform:translateY(24px) scale(.96);opacity:0}}
+  .tarjeta .dia{display:inline-block;background:var(--rojo);color:#fff;border-radius:999px;padding:2px 14px;font-weight:600;font-size:.9rem}
+  .tarjeta img,.tarjeta video{width:100%;max-height:55svh;object-fit:contain;border-radius:12px;margin-top:12px;background:#f1f6fb;display:block}
+  .tarjeta p{margin:12px 0 4px;font-size:1.15rem;white-space:pre-line}
+  .tarjeta .orn{font-size:3rem;margin-top:10px}
+  .tarjeta.carta p{text-align:left;color:#4a3320;font-size:1.1rem;line-height:1.7}
+  .tarjeta.carta{border:3px double #c9971c;background:#fffaf0}
+  .tarjeta button{margin-top:12px;padding:8px 22px}
+  #aviso{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--verde);color:#fff;border-radius:999px;padding:9px 18px;font-size:.92rem;z-index:10;opacity:0;pointer-events:none;transition:opacity .3s}
+  #aviso.on{opacity:1}
+  #musica{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;padding:8px 15px;font-size:.88rem;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+  @media (prefers-reduced-motion:reduce){.foco{animation:none}.puerta{transition:none}.tarjeta{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<svg id="luces" aria-hidden="true"></svg>
+<main>
+  <section id="intro">
+    <h1 class="serif" id="titulo"></h1>
+    <p id="para" class="serif"></p>
+    <button id="abrir" type="button">Abrir</button>
+  </section>
+  <section id="escena" hidden>
+    <p id="mensaje" class="serif"></p>
+    <p id="firma" class="serif"></p>
+    <div id="cuenta" hidden>
+      <p id="cuenta-t" class="serif"></p>
+      <div class="cajas"><div><b id="cd">0</b><small>días</small></div><div><b id="ch">00</b><small>horas</small></div><div><b id="cm">00</b><small>min</small></div><div><b id="cs">00</b><small>seg</small></div></div>
+    </div>
+    <div id="calendario">
+      <h2 class="serif">Tu calendario</h2>
+      <p class="ayuda" id="ayuda">Toca una puerta para ver lo que guarda.</p>
+      <div class="puertas" id="puertas"></div>
+      <button id="final" type="button" hidden>🎄 Puerta de Nochebuena</button>
+    </div>
+    <div id="extras"></div>
+  </section>
+</main>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Contenido de la puerta"><div class="tarjeta" id="tarjeta"></div></div>
+<div id="aviso" role="status"></div>
+<button id="musica" type="button" hidden>⏸ Música</button>
+
+<script>
+const DEMO = { titulo: "Tu calendario de Navidad", para: "", dedicatoria: "", firma: "", hasta: "", fotos: [], carta: "", diario: false };
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+async function cargar() { try { const r = await fetch("datos.json", { cache: "no-cache" }); if (!r.ok) throw 0; return await r.json(); } catch (e) { return {}; } }
+function el(tag, props, ...h) { const e = Object.assign(document.createElement(tag), props || {}); h.forEach(x => e.append(x)); return e; }
+const NS = "http://www.w3.org/2000/svg";
+
+/* Nieve suave sobre fondo blanco */
+function nieve() {
+  const cv = $("nieve"), cx = cv.getContext("2d"); let W, H, copos = [], ult = 0;
+  const nuevo = ini => ({ x: Math.random() * W, y: ini ? Math.random() * H : -10, r: 1.4 + Math.random() * 2.8, v: (quieto ? 12 : 28) + Math.random() * 38, f: Math.random() * 6.28, a: .45 + Math.random() * .4 });
+  function medir() { const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); copos = Array.from({ length: Math.round(Math.min(110, Math.max(45, W / 7)) * (quieto ? .5 : 1)) }, () => nuevo(true)); }
+  function cuadro(t) {
+    const dt = Math.min((t - ult) / 1000, .05); ult = t; cx.clearRect(0, 0, W, H); cx.fillStyle = "#b9d8f2"; cx.strokeStyle = "#8fbfe8"; cx.lineWidth = .8;
+    copos.forEach((c, i) => { c.y += c.v * dt; c.x += Math.sin(t / 1400 + c.f) * 16 * dt; if (c.y > H + 10) copos[i] = c = nuevo(false); cx.globalAlpha = c.a; cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, 6.283); cx.fill(); cx.stroke(); });
+    requestAnimationFrame(cuadro);
+  }
+  addEventListener("resize", medir); medir(); requestAnimationFrame(cuadro);
+}
+
+/* Dos hilos de lucecitas navideñas en la parte de arriba */
+function luces() {
+  const sv = $("luces"), W = innerWidth, paso = 36, cs = ["#e63946", "#2a9d5c", "#f4b400", "#3a86ff", "#ff6fb5"];
+  sv.setAttribute("viewBox", "0 0 " + W + " 96"); sv.replaceChildren();
+  [[8, 0, 12], [40, paso / 2, 15]].forEach(([y0, ox, sag], h) => {
+    let tr = "M" + (ox - paso) + " " + y0; const focos = [];
+    for (let x = ox - paso; x < W + paso; x += paso) { tr += " Q" + (x + paso / 2) + " " + (y0 + sag * 2) + " " + (x + paso) + " " + y0; focos.push([x + paso / 2, y0 + sag]); }
+    const p = document.createElementNS(NS, "path"); p.setAttribute("d", tr); p.setAttribute("fill", "none"); p.setAttribute("stroke", "#2b4a3a"); p.setAttribute("stroke-width", "1.6"); sv.append(p);
+    focos.forEach(([x, y], i) => {
+      const g = document.createElementNS(NS, "g"); g.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")");
+      const c = cs[(i + h * 2) % 5];
+      g.innerHTML = '<rect x="-3" y="-1" width="6" height="6" rx="1" fill="#33443b"/><ellipse class="foco" cx="0" cy="12" rx="5.6" ry="8.2" fill="' + c + '" style="--c:' + c + ';animation-delay:' + ((i * 0.37 + h * 0.5) % 1.6).toFixed(2) + 's;animation-duration:' + (1.2 + (i % 3) * 0.35) + 's"/>';
+      sv.append(g);
+    });
+  });
+}
+
+(async () => {
+  const d = Object.assign({}, DEMO, await cargar());
+  $("titulo").textContent = d.titulo; $("para").textContent = d.para ? "Para " + d.para : "";
+  document.title = d.para ? "Para " + d.para : "Tu calendario de Navidad";
+  nieve(); luces(); addEventListener("resize", luces);
+
+  const c = d.cancion;
+  const audio = c && c.audio ? Object.assign(new Audio(c.audio), { loop: true, preload: "auto" }) : null;
+  let queria = false;
+  const pausarMusica = () => { if (audio && !audio.paused) { queria = true; audio.pause(); } };
+  const reanudarMusica = () => { if (audio && queria) { queria = false; audio.play().catch(() => {}); } };
+  const bm = $("musica");
+  if (audio) {
+    bm.addEventListener("click", () => { queria = false; audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
+    audio.addEventListener("play", () => bm.textContent = "⏸ Música"); audio.addEventListener("pause", () => bm.textContent = "▶ Música");
+  }
+  const aviso = t => { const a = $("aviso"); a.textContent = t; a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 2400); };
+
+  /* Cuenta regresiva (campo "hasta") */
+  function cuenta() {
+    const hacia = d.hasta ? new Date(d.hasta + "T00:00:00").getTime() : NaN;
+    if (isNaN(hacia) || hacia <= Date.now()) return;
+    $("cuenta").hidden = false; $("cuenta-t").textContent = d.hasta_texto || "Faltan para Navidad";
+    const pintar = () => { const ms = Math.max(0, hacia - Date.now()); [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60].forEach((v, k) => $(["cd", "ch", "cm", "cs"][k]).textContent = String(v).padStart(k ? 2 : 1, "0")); };
+    pintar(); setInterval(pintar, 1000);
+  }
+
+  /* Ventana con el contenido de cada puerta */
+  function mostrar(clase, nodos) {
+    const t = $("tarjeta"); t.className = "tarjeta " + clase; t.replaceChildren(...nodos, el("button", { type: "button", textContent: "Cerrar", onclick: cerrar }));
+    $("modal").classList.add("on");
+  }
+  function cerrar() { $("modal").classList.remove("on"); $("tarjeta").replaceChildren(); reanudarMusica(); }
+  $("modal").addEventListener("click", e => { if (e.target.id === "modal") cerrar(); });
+  addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+
+  const items = (d.fotos || []).slice(0, 24).map(f => typeof f === "string" ? { src: f } : f), n = items.length;
+  const anio = d.hasta ? +d.hasta.slice(0, 4) : new Date().getFullYear();
+  const abierta = i => !d.diario || Date.now() >= new Date(anio, 11, i + 1).getTime();   /* "diario": una puerta por día desde el 1 de diciembre */
+
+  function calendario() {
+    const s = (a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(7);
+    const orden = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(s() * (i + 1)); [orden[i], orden[j]] = [orden[j], orden[i]]; }
+    if (!n) $("calendario").hidden = true;
+    if (d.diario) $("ayuda").textContent = "Cada día de diciembre se abre una puerta nueva.";
+    orden.forEach(i => {
+      const b = el("button", { className: "puerta", type: "button", ariaLabel: "Puerta " + (i + 1) }, el("span", { className: "num", textContent: i + 1 }));
+      if (!abierta(i)) { b.classList.add("bloq"); b.append(el("span", { className: "cand", textContent: "🔒" })); }
+      b.addEventListener("click", async () => {
+        if (!abierta(i)) return aviso("Esta puerta se abre el " + (i + 1) + " de diciembre");
+        const o = items[i], ruta = o.video || o.src || "";
+        b.classList.add("gira"); await sleep(quieto ? 0 : 420);
+        const nodos = [el("span", { className: "dia", textContent: "Día " + (i + 1) })];
+        if (o.video || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(ruta)) {
+          const v = el("video", { src: ruta, poster: o.poster || "", controls: true, playsInline: true, preload: "metadata" });
+          v.addEventListener("play", pausarMusica); v.addEventListener("pause", reanudarMusica); nodos.push(v);
+        } else if (ruta) nodos.push(el("img", { src: ruta, alt: o.texto || "Foto" }));
+        else nodos.push(el("div", { className: "orn", textContent: "🎁" }));
+        if (o.texto) nodos.push(el("p", { className: "serif", textContent: o.texto }));
+        mostrar("", nodos);
+        b.classList.remove("gira"); b.classList.add("vista");
+      });
+      $("puertas").append(b);
+    });
+    if (d.carta) {
+      $("final").hidden = false;
+      $("final").addEventListener("click", () => {
+        if (d.diario && Date.now() < new Date(anio, 11, 24).getTime()) return aviso("Esta puerta se abre el 24 de diciembre");
+        mostrar("carta", [el("span", { className: "dia", textContent: "Nochebuena" }), el("p", { className: "serif", textContent: d.carta })]);
+      });
+    }
+  }
+
+  function extras() {
+    const cont = $("extras"), sec = (t, x) => cont.append(el("section", null, el("h2", { className: "serif", textContent: t }), x));
+    if (c && (c.titulo || c.audio || c.enlace)) {
+      const info = el("div", null, el("strong", { textContent: c.titulo || "Una canción para ti" }), el("span", { textContent: c.artista || "" })), t = el("div", { className: "cancion" });
+      if (audio) {
+        const b = el("button", { type: "button", textContent: "Escuchar" }); b.addEventListener("click", () => audio.paused ? audio.play() : audio.pause());
+        audio.addEventListener("play", () => { b.textContent = "Pausar"; t.classList.add("sonando"); }); audio.addEventListener("pause", () => { b.textContent = "Escuchar"; t.classList.remove("sonando"); });
+        if (!audio.paused) t.classList.add("sonando"); info.append(el("br"), b);
+      }
+      if (c.enlace) info.append(el("br"), el("a", { className: "btn", href: c.enlace, target: "_blank", rel: "noopener", textContent: "Escúchala completa", style: "margin-top:8px;padding:6px 14px;font-size:.88rem" }));
+      if (c.portada) t.append(el("img", { className: "disco", src: c.portada, alt: "" }));
+      t.append(info); sec("Una canción", t);
+    }
+    if (d.nota_de_voz) {
+      const a = el("audio", { src: d.nota_de_voz, controls: true, preload: "none" });
+      a.addEventListener("play", pausarMusica); a.addEventListener("pause", reanudarMusica); a.addEventListener("ended", reanudarMusica);
+      sec("Un mensaje de voz", a);
+    }
+  }
+
+  $("abrir").addEventListener("click", async () => {
+    $("intro").classList.add("fuera");
+    if (audio) { audio.play().catch(() => {}); bm.hidden = false; }
+    await sleep(quieto ? 0 : 600);
+    $("intro").hidden = true; $("escena").hidden = false; scrollTo(0, 0);
+    $("mensaje").textContent = d.dedicatoria || ""; if (d.firma) { $("firma").textContent = d.firma; await sleep(300); $("firma").style.opacity = 1; }
+    cuenta(); calendario(); extras();
+    await sleep(200); $("calendario").classList.add("on"); $("extras").classList.add("on");
+  });
+})();
+</script>
+</body>
+</html>
