@@ -87,6 +87,7 @@
       <section data-k="datos" class="section">
         <h2>Datos del regalo</h2>
         <div data-k="titulo"><label for="titulo">Título del regalo</label><input id="titulo" name="titulo" placeholder="Un detalle especial"></div>
+        <div data-k="subtitulo"><label for="subtitulo">Subtítulo</label><input id="subtitulo" name="subtitulo" placeholder="Una frase corta para acompañar el título"></div>
         <label for="para">Nombre de quien lo recibe</label><input id="para" name="para" placeholder="Ana" required>
         <div data-k="firma"><label for="firma">Firma (quien lo regala)</label><input id="firma" name="firma" placeholder="Con amor, Pedro"></div>
         <div data-k="mensaje"><label for="mensaje">Dedicatoria</label><textarea id="mensaje" name="mensaje" placeholder="El mensaje principal"></textarea></div>
@@ -110,7 +111,7 @@
       </section>
 
       <section data-k="cancion" class="section"><h2>Canción principal</h2><div id="c0"></div></section>
-      <section data-k="canciones" class="section"><h2>Canciones adicionales <span class="ayuda">(hasta 5)</span></h2><div id="extras"></div><button type="button" id="mas-extra" style="margin-top:10px">+ Agregar canción</button></section>
+      <section data-k="canciones" class="section"><h2>Canciones</h2><div data-k="tituloCanciones"><label for="tituloCanciones">Título de la sección de canciones</label><input id="tituloCanciones" name="tituloCanciones" placeholder="Nuestras canciones"></div><p class="ayuda">Puedes conservar las canciones de ejemplo o agregar hasta 5 canciones personalizadas con enlace de YouTube.</p><div id="extras"></div><button type="button" id="mas-extra" style="margin-top:10px">+ Agregar canción</button></section>
       <section data-k="nota_de_voz" class="section"><h2>Nota de voz</h2><input type="file" name="voz" accept="audio/*"></section>
       <section data-k="linea_tiempo" class="section"><h2>Línea de tiempo</h2><div id="tl"></div><button type="button" id="mas-tl" style="margin-top:10px">+ Agregar momento</button></section>
       <section data-k="carta" class="section"><h2>Carta</h2><textarea name="carta" style="min-height:160px" placeholder="Escribe aquí la carta personalizada"></textarea></section>
@@ -135,6 +136,7 @@
 const $ = s => document.querySelector(s);
 const el = h => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
 const CATALOGO = {
+  amor:{emoji:"❤️",fondo:"#fdf3f4",clase:"latidos",texto:"Fotos, una canción y un mensaje que se revela al tocar el corazón. Ideal para aniversarios y meses juntos."},
   corazon:{emoji:"💗",fondo:"#3a0a1d",clase:"latidos",texto:"Un corazón que late y crece con cada toque, y al final se abre una lluvia de corazones con tus fotos, canción y carta."},
   flores:{emoji:"💐",fondo:"#2a1245",clase:"noche",texto:"Un ramo que florece bajo las estrellas, con tu dedicatoria, fotos, canción y mensaje de voz."},
   historia:{emoji:"📱",fondo:"#3a0a1d",clase:"latidos",texto:"Tus recuerdos como stories, con una sorpresa para rascar y una pregunta final."},
@@ -148,7 +150,7 @@ $("#c0").append(el(bloqueCancion("cancion_")));
 
 function mostrarCatalogo(){
   const cont=$("#catalogo");cont.replaceChildren();
-  const orden=["flores","corazon","historia","navidad-arbol","navidad-santa"];
+  const orden=["amor","flores","corazon","historia","navidad-arbol","navidad-santa"];
   plantillas.sort((a,b)=>orden.indexOf(a.id)-orden.indexOf(b.id));
   plantillas.forEach(p=>{
     const v=CATALOGO[p.id]||{emoji:"🎁",fondo:"#fdf3f4",texto:"Personaliza este regalo."};
@@ -157,7 +159,7 @@ function mostrarCatalogo(){
     cont.append(card);
   });
   if(!plantillas.length)cont.innerHTML='<p class="empty">No se encontraron plantillas. Revisa la carpeta plantillas.</p>';
-  $("#catalogo-aviso").textContent="Nota: el catálogo del cliente también muestra «Amor», pero en este proyecto no existe una carpeta plantillas/amor con datos editables. Por eso no aparece aquí hasta que se incorpore su plantilla base.";
+  $("#catalogo-aviso").textContent="Selecciona la plantilla que corresponde al pedido del cliente para personalizar sus contenidos.";
 }
 function seleccionar(p){
   $("#plantilla").value=p.id;$("#plantilla-emoji").textContent=(CATALOGO[p.id]||{}).emoji||"🎁";

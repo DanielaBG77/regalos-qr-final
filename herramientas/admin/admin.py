@@ -95,11 +95,18 @@ def crear():
     carpeta = f"pedidos/{codigo}"
     try:
         (ROOT / carpeta).mkdir(parents=True)
-        shutil.copy(carpeta_plantilla / "index.html", ROOT / carpeta / "index.html")
+        # Copiar también los recursos estáticos de la plantilla (fotos, portadas, etc.).
+        # datos.json se genera de nuevo con la personalización del pedido.
+        shutil.copytree(carpeta_plantilla, ROOT / carpeta, dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns("datos.json"))
         d = {k: v for k, v in base.items() if k != "demo"}
         d["para"] = f.get("para", "").strip()
         if "titulo" in base:
             d["titulo"] = f.get("titulo", "").strip() or base.get("titulo", "")
+        if "subtitulo" in base:
+            d["subtitulo"] = f.get("subtitulo", "").strip() or base.get("subtitulo", "")
+        if "tituloCanciones" in base:
+            d["tituloCanciones"] = f.get("tituloCanciones", "").strip() or base.get("tituloCanciones", "")
         msg = f.get("mensaje", "").replace("\r\n", "\n").strip()
         if "santa" in base: d["santa"] = {"mensaje": msg, "audio": ""}
         elif "dedicatoria" in base: d["dedicatoria"] = msg
@@ -122,7 +129,22 @@ def crear():
             d["fotos"] = fotos
         if "cancion" in base: d["cancion"] = cancion(f, fl, "cancion_", carpeta)
         if "canciones" in base:
-            d["canciones"] = [c for c in (cancion(f, fl, f"extra{i}_", carpeta) for i in range(1, 6)) if c]
+            extras = [c for c in (cancion(f, fl, f"extra{i}_", carpeta) for i in range(1, 6)) if c]
+            # La plantilla Amor usa enlaces de YouTube y portadas por canción.
+            # Si no se agregan canciones nuevas, conserva la lista de ejemplo/base.
+            if extras:
+                canciones = []
+                for c in extras:
+                    enlace = (c.get("enlace") or "").strip()
+                    match = re.search(r"(?:youtu\\.be/|youtube\\.com/(?:watch\\?v=|embed/|shorts/))([A-Za-z0-9_-]{11})", enlace)
+                    youtube = match.group(1) if match else (enlace if re.fullmatch(r"[A-Za-z0-9_-]{11}", enlace) else "")
+                    canciones.append({
+                        "titulo": c.get("titulo", ""),
+                        "artista": c.get("artista", ""),
+                        "youtube": youtube,
+                        "foto": c.get("portada") or base.get("fotoCanciones", "")
+                    })
+                d["canciones"] = canciones
         if "nota_de_voz" in base:
             v = fl.get("voz")
             d["nota_de_voz"] = guardar_archivo(v, carpeta, "audio", "voz", AUD) if v and v.filename else ""
