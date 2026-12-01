@@ -1,0 +1,90 @@
+{
+  "plantilla": "navidad-santa",
+  "nombre_plantilla": "Navidad · Santa",
+  "demo": true,
+  "titulo": "Santa tiene un mensaje para ti",
+  "para": "Claudia",
+  "santa": {
+    "mensaje": "¡Jo, jo, jo! Feliz aniversario, Claudia. Vengo desde el Polo Norte con un mensaje de parte de Juan: gracias por cada día a tu lado.",
+    "audio": "audio/santa.mp3"
+  },
+  "colores": {
+    "flor": "#d62839",
+    "centro": "#f5c542"
+  },
+  "cancion": {
+    "titulo": "Música de ejemplo",
+    "artista": "Aquí va la canción que elija el cliente",
+    "portada": "fotos/portada.jpg",
+    "audio": "audio/cancion.mp3",
+    "enlace": ""
+  },
+  "fotos": [
+    {
+      "src": "fotos/01.jpg",
+      "texto": "Nuestra primera Navidad"
+    },
+    {
+      "src": "fotos/02.jpg",
+      "texto": "Armando el árbol"
+    },
+    {
+      "video": "videos/ejemplo.mp4",
+      "texto": "Un video de ustedes"
+    },
+    {
+      "src": "fotos/03.jpg",
+      "texto": "Copos y chocolate"
+    },
+    {
+      "src": "fotos/04.jpg",
+      "texto": "Regalos y risas"
+    },
+    {
+      "src": "fotos/05.jpg",
+      "texto": "Nochebuena juntos"
+    },
+    {
+      "src": "fotos/06.jpg",
+      "texto": "Brindis de fin de año"
+    }
+  ],
+  "carta": "Claudia,\n\nSanta me contó que este año fuiste de las personas más queridas de la lista.\n\nQue esta Navidad y cada aniversario nos encuentren juntos.\n\nEsta carta es un ejemplo: aquí irá el texto que escriba cada cliente.\n\nJuan",
+  "canciones": [
+    {
+      "titulo": "Canción 2 · ejemplo",
+      "artista": "Aquí va la canción 2 que elija el cliente",
+      "portada": "fotos/portada.jpg",
+      "audio": "audio/cancion.mp3",
+      "enlace": ""
+    },
+    {
+      "titulo": "Canción 3 · ejemplo",
+      "artista": "Aquí va la canción 3 que elija el cliente",
+      "portada": "fotos/portada.jpg",
+      "audio": "audio/cancion.mp3",
+      "enlace": ""
+    },
+    {
+      "titulo": "Canción 4 · ejemplo",
+      "artista": "Aquí va la canción 4 que elija el cliente",
+      "portada": "fotos/portada.jpg",
+      "audio": "audio/cancion.mp3",
+      "enlace": ""
+    },
+    {
+      "titulo": "Canción 5 · ejemplo",
+      "artista": "Aquí va la canción 5 que elija el cliente",
+      "portada": "fotos/portada.jpg",
+      "audio": "audio/cancion.mp3",
+      "enlace": ""
+    },
+    {
+      "titulo": "Canción 6 · ejemplo",
+      "artista": "Aquí va la canción 6 que elija el cliente",
+      "portada": "fotos/portada.jpg",
+      "audio": "audio/cancion.mp3",
+      "enlace": ""
+    }
+  ]
+}

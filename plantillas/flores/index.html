@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Para ti</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Nunito+Sans:wght@400;600&display=swap">
+<style>
+  :root{--flor:#ff5d8f;--centro:#ffd166;--ink:#fff;
+    box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;min-height:100svh;color:var(--ink);background:linear-gradient(#070b1f,#1a0f3a 70%,#2a1245);background-attachment:fixed;
+    font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+  .serif{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500}
+  #lluvia{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  #intro,#escena{position:relative;z-index:1;max-width:520px;margin:0 auto;min-height:100svh;padding:14px 18px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #intro{gap:10px;transition:opacity .7s}
+  #intro.fuera{opacity:0}
+  h1{font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.15;margin:0;text-shadow:0 0 24px var(--flor)}
+  #para{margin:0;opacity:.8}
+  button,.btn{font:600 1rem "Nunito Sans",sans-serif;color:#fff;background:transparent;border:2px solid var(--flor);border-radius:999px;padding:12px 26px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 0 18px color-mix(in srgb,var(--flor) 50%,transparent)}
+  button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  #abrir{margin-top:18px}
+  #escena{min-height:0;justify-content:flex-start;gap:12px;padding:22px 18px 80px;max-width:640px}
+  #ramo{position:relative;height:clamp(130px,24svh,190px);width:min(320px,86%);margin:34px auto 6px;flex:none}
+  .flor{position:absolute;bottom:0;left:var(--x);height:var(--h)}
+  .tallo{position:absolute;bottom:0;left:-2px;width:4px;height:100%;background:linear-gradient(#4fbf7d,#1d6b46);transform-origin:bottom;transform:scaleY(0);animation:crece 1.1s var(--d) forwards ease-out}
+  .cabeza{position:absolute;top:-30px;left:-30px;width:60px;height:60px;transform:scale(0);animation:abre 1s calc(var(--d) + .9s) forwards cubic-bezier(.3,1.6,.5,1)}
+  .cabeza i{position:absolute;left:23px;top:2px;width:14px;height:28px;border-radius:50%;background:var(--c);transform-origin:50% 100%;transform:rotate(var(--r))}
+  .cabeza b{position:absolute;left:20px;top:20px;width:20px;height:20px;border-radius:50%;background:var(--centro)}
+  @keyframes crece{to{transform:scaleY(1)}}
+  @keyframes abre{to{transform:scale(1)}}
+  #mensaje{font-size:clamp(1.05rem,4.6vw,1.3rem);min-height:3.1em;margin:0;white-space:pre-line}
+  #firma{opacity:0;transition:opacity 1s;margin:0;opacity:.0}
+  #extras{width:100%;opacity:0;transition:opacity 1.2s;display:flex;flex-direction:column;gap:34px;align-items:stretch;margin-top:10px}
+  #secciones{display:flex;flex-direction:column;gap:34px}
+  h2{font-size:1.4rem;margin:0 0 12px;text-align:left}
+  #extras.on{opacity:1}
+  #contador{width:100%}
+  #cuenta-t{margin:0 0 4px;opacity:.85}
+  #cajas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .caja{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:6px 2px}
+  .caja b{display:block;font:500 1.35rem "Playfair Display",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--centro)}
+  .caja span{font-size:.78rem;opacity:.8}
+  .linea{list-style:none;margin:4px 0 0 6px;padding:0 0 0 14px;border-left:2px solid var(--flor)}
+  .linea li{position:relative;padding:0 0 12px 12px}
+  .linea li:last-child{padding-bottom:0}
+  .linea li::before{content:"";position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--centro);box-shadow:0 0 8px var(--centro)}
+  .linea small{display:block;opacity:.7;font-size:.8rem}
+  .fotos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+  .fotos figure{flex:0 0 74%;max-width:300px;margin:0;scroll-snap-align:center}
+  .fotos img,.fotos video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#000;display:block;cursor:zoom-in}
+  .fotos video{cursor:auto}
+  figcaption{font-size:.9rem;opacity:.8;margin-top:6px}
+  .cancion{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:12px}
+  .cancion img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+  .cancion strong{display:block}
+  .cancion .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .cancion button,.cancion .btn{padding:6px 14px;font-size:.88rem;box-shadow:none}
+  audio{width:100%}
+  .carta{background:#fff8ef;color:#3a2a2a;border-radius:8px;padding:24px 22px;white-space:pre-line;font-size:1.12rem;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .hueco{text-align:center;opacity:.85;border:2px dashed rgba(255,255,255,.4);border-radius:14px;padding:28px 16px}
+  #lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+  #lb.on{display:flex}
+  #lb img{max-width:100%;max-height:100%;border-radius:10px}
+  #musica{position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top,0px));z-index:5;padding:7px 14px;font-size:.85rem;box-shadow:none;background:rgba(10,8,30,.7);backdrop-filter:blur(6px)}
+  @media (prefers-reduced-motion:reduce){.tallo,.cabeza{animation-duration:.01s;animation-delay:0s}}
+</style>
+</head>
+<body>
+<canvas id="lluvia" aria-hidden="true"></canvas>
+
+<section id="intro">
+  <h1 class="serif" id="titulo"></h1>
+  <p id="para"></p>
+  <button id="abrir" type="button">Abrir</button>
+</section>
+
+<section id="escena" hidden>
+  <div id="ramo" aria-hidden="true"></div>
+  <p id="mensaje" class="serif"></p>
+  <p id="firma" class="serif"></p>
+  <div id="extras">
+    <div id="contador" hidden>
+      <p id="cuenta-t" class="serif"></p>
+      <div id="cajas"></div>
+    </div>
+    <div id="secciones"></div>
+  </div>
+</section>
+
+<button id="musica" type="button" hidden>⏸ Música</button>
+<div id="lb" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+
+<script>
+/* Si datos.json no carga (por ejemplo, al abrir el archivo directo), se usan estos datos de ejemplo. */
+const DEMO = {
+  titulo: "Tengo algo para ti", para: "",
+  dedicatoria: "Gracias por cada día a tu lado.\nEstas flores nunca se marchitan.",
+  firma: "Con cariño", colores: { flor: "#ff5d8f", centro: "#ffd166" },
+  cancion: null, nota_de_voz: "", fotos: [], carta: "", linea_tiempo: []
+};
+
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+async function cargar() {
+  try { const r = await fetch("datos.json", { cache: "no-cache" }); if (!r.ok) throw 0; return await r.json(); }
+  catch (e) { return {}; }
+}
+function el(tag, props, ...hijos) {
+  const e = Object.assign(document.createElement(tag), props || {});
+  hijos.forEach(h => e.append(h));
+  return e;
+}
+function fecha(s) {
+  const f = new Date(s + "T00:00:00");
+  return isNaN(f) ? s : f.toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
+}
+async function escribir(nodo, texto) {
+  if (quieto) { nodo.textContent = texto; return; }
+  for (const ch of texto) { nodo.textContent += ch; await sleep(ch === "\n" ? 500 : 45); }
+}
+
+/* Lluvia de estrellas: corre siempre, desde la primera pantalla. Con "reducir movimiento" cae más lenta y suave. */
+function lluvia(colorCentro) {
+  const cv = $("lluvia"), cx = cv.getContext("2d");
+  const dx = Math.cos(1.0), dy = Math.sin(1.0);
+  let W, H, fijas = [], fugaces = [], ultimo = 0;
+  const nueva = inicial => {
+    const largo = 50 + Math.random() * 90;
+    return { largo, r: 1 + Math.random() * 1.5, a: .45 + Math.random() * .55, dorada: Math.random() < .25,
+      v: quieto ? 35 + Math.random() * 35 : 200 + Math.random() * 260,
+      x: inicial ? Math.random() * W : Math.random() * (W + H * .65) - H * .65,
+      y: inicial ? Math.random() * H : -largo };
+  };
+  function medir() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fijas = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .3 + Math.random() * 1.1, f: Math.random() * 6.28 }));
+    const n = Math.round(Math.min(70, Math.max(30, W / 12)) * (quieto ? .5 : 1));
+    fugaces = Array.from({ length: n }, () => nueva(true));
+  }
+  function cuadro(t) {
+    const dt = Math.min((t - ultimo) / 1000, .05); ultimo = t;
+    cx.clearRect(0, 0, W, H);
+    cx.fillStyle = "#fff";
+    for (const s of fijas) { cx.globalAlpha = .25 + .5 * Math.abs(Math.sin(t / 1100 + s.f)); cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill(); }
+    fugaces.forEach((m, i) => {
+      m.x += dx * m.v * dt; m.y += dy * m.v * dt;
+      if (m.y - m.largo * dy > H || m.x - m.largo * dx > W + 20) { fugaces[i] = m = nueva(false); }
+      const col = m.dorada ? colorCentro : "#ffffff";
+      const g = cx.createLinearGradient(m.x - dx * m.largo, m.y - dy * m.largo, m.x, m.y);
+      g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(1, col);
+      cx.globalAlpha = m.a; cx.strokeStyle = g; cx.lineWidth = m.r; cx.lineCap = "round";
+      cx.beginPath(); cx.moveTo(m.x - dx * m.largo, m.y - dy * m.largo); cx.lineTo(m.x, m.y); cx.stroke();
+      cx.fillStyle = col; cx.beginPath(); cx.arc(m.x, m.y, m.r * 1.3, 0, 6.283); cx.fill();
+    });
+    requestAnimationFrame(cuadro);
+  }
+  addEventListener("resize", medir);
+  medir(); requestAnimationFrame(cuadro);
+}
+
+(async () => {
+  const d = Object.assign({}, DEMO, await cargar());
+  const col = Object.assign({}, DEMO.colores, d.colores || {});
+  document.documentElement.style.setProperty("--flor", col.flor);
+  document.documentElement.style.setProperty("--centro", col.centro);
+  document.title = d.para ? "Para " + d.para : "Para ti";
+  $("titulo").textContent = d.titulo;
+  $("para").textContent = d.para ? "Para " + d.para : "";
+  lluvia(col.centro);
+
+  const c = d.cancion;
+  const audio = c && c.audio ? Object.assign(new Audio(c.audio), { loop: true, preload: "auto" }) : null;
+  let queriaSonar = false;
+  const pausarMusica = () => { if (audio && !audio.paused) { queriaSonar = true; audio.pause(); } };
+  const reanudarMusica = () => { if (audio && queriaSonar) { queriaSonar = false; audio.play().catch(() => {}); } };
+  const botonMusica = $("musica");
+  if (audio) {
+    botonMusica.addEventListener("click", () => { queriaSonar = false; audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
+    audio.addEventListener("play", () => botonMusica.textContent = "⏸ Música");
+    audio.addEventListener("pause", () => botonMusica.textContent = "▶ Música");
+  }
+
+  function ramo() {
+    [8, 26, 46, 66, 84].forEach((x, k) => {
+      const f = el("div", { className: "flor" });
+      f.style.cssText = "--x:" + x + "%;--h:" + [62, 84, 100, 80, 58][k] + "%;--d:" + (k * .25) + "s;--c:" + col.flor;
+      const cab = el("div", { className: "cabeza" });
+      for (let p = 0; p < 8; p++) { const i = document.createElement("i"); i.style.setProperty("--r", p * 45 + "deg"); cab.append(i); }
+      cab.append(document.createElement("b"));
+      f.append(el("div", { className: "tallo" }), cab);
+      $("ramo").append(f);
+    });
+  }
+
+  function contador() {
+    const t0 = d.desde ? new Date(d.desde + "T00:00:00").getTime() : NaN;
+    if (isNaN(t0) || t0 > Date.now()) return;
+    $("contador").hidden = false;
+    $("cuenta-t").textContent = "Llevamos " + (d.desde_texto || "juntos");
+    const nodos = ["días", "horas", "min", "seg"].map(n => { const b = el("b", { textContent: "0" }); $("cajas").append(el("div", { className: "caja" }, b, el("span", { textContent: n }))); return b; });
+    const pon = () => {
+      const ms = Date.now() - t0;
+      [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60].forEach((v, i) => nodos[i].textContent = v);
+    };
+    pon(); setInterval(pon, 1000);
+  }
+
+  function paneles() {
+    const hueco = t => el("div", { className: "hueco", textContent: t });
+    const lista = [];
+
+    if (d.linea_tiempo && d.linea_tiempo.length) {
+      const ul = el("ul", { className: "linea" });
+      d.linea_tiempo.forEach(h => ul.append(el("li", null, el("small", { textContent: fecha(h.fecha) }), h.texto)));
+      lista.push(["Nuestra historia", ul]);
+    } else if (d.demo) lista.push(["Nuestra historia", hueco("Aquí va la línea de tiempo de la pareja")]);
+
+    if (d.fotos && d.fotos.length) {
+      const tira = el("div", { className: "fotos" });
+      d.fotos.forEach(f => {
+        const o = typeof f === "string" ? { src: f } : f, ruta = o.video || o.src || "";
+        let medio;
+        if (o.video || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(ruta)) {
+          medio = el("video", { src: ruta, poster: o.poster || "", controls: true, playsInline: true, preload: "metadata" });
+          medio.addEventListener("play", pausarMusica); medio.addEventListener("pause", reanudarMusica); medio.addEventListener("ended", reanudarMusica);
+        } else {
+          medio = el("img", { src: ruta, alt: o.texto || "Foto", loading: "lazy" });
+          medio.addEventListener("click", () => { $("lb").firstElementChild.src = ruta; $("lb").classList.add("on"); });
+        }
+        const fig = el("figure", null, medio);
+        if (o.texto) fig.append(el("figcaption", { textContent: o.texto }));
+        tira.append(fig);
+      });
+      lista.push(["Recuerdos", tira]);
+    } else if (d.demo) lista.push(["Recuerdos", hueco("Aquí van las fotos y los videos del cliente")]);
+
+    if (c && (c.titulo || c.audio || c.enlace)) {
+      const info = el("div", null, el("strong", { textContent: c.titulo || "Nuestra canción" }), el("span", { textContent: c.artista || "" }));
+      const acc = el("div", { className: "acc" });
+      if (audio) {
+        const b = el("button", { type: "button", textContent: "Escuchar" });
+        b.addEventListener("click", () => audio.paused ? audio.play() : audio.pause());
+        audio.addEventListener("play", () => b.textContent = "Pausar");
+        audio.addEventListener("pause", () => b.textContent = "Escuchar");
+        acc.append(b);
+      }
+      if (c.enlace) acc.append(el("a", { className: "btn", href: c.enlace, target: "_blank", rel: "noopener", textContent: "Escúchala completa" }));
+      info.append(acc);
+      const tarjeta = el("div", { className: "cancion" });
+      if (c.portada) tarjeta.append(el("img", { src: c.portada, alt: "" }));
+      tarjeta.append(info);
+      lista.push(["Canción", tarjeta]);
+    } else if (d.demo) lista.push(["Canción", hueco("Aquí va la canción: portada, título y artista")]);
+
+    if (d.nota_de_voz) {
+      const a = el("audio", { src: d.nota_de_voz, controls: true, preload: "none" });
+      a.addEventListener("play", pausarMusica); a.addEventListener("pause", reanudarMusica); a.addEventListener("ended", reanudarMusica);
+      lista.push(["Voz", a]);
+    } else if (d.demo) lista.push(["Voz", hueco("Aquí va el audio que el cliente quiera enviar")]);
+
+    if (d.carta) lista.push(["Carta", el("div", { className: "carta serif", textContent: d.carta })]);
+    else if (d.demo) lista.push(["Carta", hueco("Aquí va la carta escrita por el cliente")]);
+
+    lista.forEach(([nombre, nodo]) => {
+      $("secciones").append(el("section", null, el("h2", { className: "serif", textContent: nombre }), nodo));
+    });
+  }
+
+  $("abrir").addEventListener("click", async () => {
+    $("intro").classList.add("fuera");
+    if (audio) { audio.play().catch(() => {}); botonMusica.hidden = false; }
+    await sleep(quieto ? 0 : 600);
+    $("intro").hidden = true;
+    $("escena").hidden = false;
+    scrollTo(0, 0);
+    contador(); paneles(); ramo();
+    await sleep(quieto ? 0 : 2400);
+    await escribir($("mensaje"), d.dedicatoria);
+    if (d.firma) { $("firma").textContent = d.firma; $("firma").style.opacity = 1; }
+    $("extras").classList.add("on");
+  });
+
+  $("lb").addEventListener("click", () => $("lb").classList.remove("on"));
+  addEventListener("keydown", e => { if (e.key === "Escape") $("lb").classList.remove("on"); });
+})();
+</script>
+</body>
+</html>
