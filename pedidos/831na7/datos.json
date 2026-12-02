@@ -1,0 +1,35 @@
+{
+  "plantilla": "navidad-adviento",
+  "nombre_plantilla": "Navidad · Calendario",
+  "titulo": "Saw",
+  "para": "ANA",
+  "dedicatoria": "",
+  "firma": "PEDRO",
+  "hasta": "2026-12-24",
+  "hasta_texto": "Nuesto momento",
+  "diario": false,
+  "cancion": {
+    "titulo": "",
+    "artista": "",
+    "enlace": "",
+    "portada": "fotos/cancion_portada.png",
+    "audio": "audio/cancion.mp3"
+  },
+  "nota_de_voz": "",
+  "fotos": [
+    {
+      "src": "fotos/foto01.png",
+      "texto": "hokla"
+    },
+    {
+      "src": "fotos/foto02.png",
+      "texto": "arroz"
+    },
+    {
+      "src": "fotos/foto03.png",
+      "texto": "frase"
+    }
+  ],
+  "carta": "hola hola",
+  "puertas": 31
+}
