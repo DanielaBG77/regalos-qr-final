@@ -1,0 +1,55 @@
+{
+  "plantilla": "flores",
+  "nombre_plantilla": "Flores",
+  "titulo": "titanic",
+  "para": "Maria",
+  "dedicatoria": "",
+  "firma": "juan",
+  "desde": "2027-01-09",
+  "desde_texto": "HOLA",
+  "colores": {
+    "flor": "#ff5d8f",
+    "centro": "#ffd166"
+  },
+  "cancion": {
+    "titulo": "",
+    "artista": "",
+    "enlace": "",
+    "portada": "",
+    "audio": "audio/cancion.mp3"
+  },
+  "nota_de_voz": "audio/voz.ogg",
+  "fotos": [
+    {
+      "src": "fotos/foto01.png",
+      "texto": "hola"
+    },
+    {
+      "src": "fotos/foto02.png",
+      "texto": "arepa"
+    },
+    {
+      "src": "fotos/foto03.png",
+      "texto": "juan"
+    },
+    {
+      "src": "fotos/foto04.png",
+      "texto": ""
+    },
+    {
+      "src": "fotos/foto05.png",
+      "texto": ""
+    }
+  ],
+  "carta": "Felizzzzzz",
+  "linea_tiempo": [
+    {
+      "fecha": "2026-12-01",
+      "texto": "NOS CONOCIMOS"
+    },
+    {
+      "fecha": "2026-12-24",
+      "texto": "Primer diciebre  juntos"
+    }
+  ]
+}
