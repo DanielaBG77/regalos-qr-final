@@ -130,9 +130,14 @@ def crear():
                     fotos.append({"src": guardar_archivo(arch, carpeta, "fotos", f"foto{i:02d}", IMG), "texto": txt.strip()})
             d["fotos"] = fotos
         if "cancion" in base: d["cancion"] = cancion(f, fl, "cancion_", carpeta)
+        aviso_canciones = ""
         if "canciones" in base:
             # La plantilla Amor reproduce archivos MP3 (sin YouTube): cada canción lleva su audio y, si se sube, su portada.
-            extras = [c for c in (cancion(f, fl, f"extra{i}_", carpeta) for i in range(1, 11)) if c and c.get("audio")]
+            todas = [cancion(f, fl, f"extra{i}_", carpeta) for i in range(1, 11)]
+            extras = [c for c in todas if c and c.get("audio")]
+            sin_mp3 = [(c.get("titulo") or f"canción {n}") for n, c in enumerate(todas, 1) if c and not c.get("audio")]
+            if sin_mp3:
+                aviso_canciones = "Estas canciones NO se guardaron porque no tienen archivo de audio (sube el MP3): " + ", ".join(sin_mp3) + ". "
             d["canciones"] = [{"titulo": c.get("titulo") or "Canción", "artista": c.get("artista", ""), "audio": c["audio"],
                                "foto": c.get("portada") or base.get("fotoCanciones", "")} for c in extras]
         if "nota_de_voz" in base:
@@ -154,14 +159,14 @@ def crear():
             else: d.pop("pregunta")
         (ROOT / carpeta / "datos.json").write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
 
-        aviso = ""
+        aviso = aviso_canciones
         if "santa" in base and f.get("voz_santa") == "1":
             try:
                 sys.path.insert(0, str(ROOT / "herramientas"))
                 import generar_voz_santa as gv
                 gv.generar(gv.Kokoro(*gv.preparar_modelo()), str(ROOT / carpeta))
             except Exception as e:
-                aviso = f"El pedido se creó, pero no se pudo generar la voz de Santa: {e}"
+                aviso += f"El pedido se creó, pero no se pudo generar la voz de Santa: {e}"
         import qrcode
         url = BASE_URL + codigo + "/"
         qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=12, border=3)
