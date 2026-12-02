@@ -13,7 +13,7 @@ from werkzeug.utils import secure_filename
 
 ROOT = Path(__file__).resolve().parents[2]
 AQUI = Path(__file__).resolve().parent
-BASE_URL = "https://danielabg77.github.io/regalos-qr-final/pedidos/"   # dirección pública de tus pedidos
+BASE_URL = BASE_URL = "https://regalos-qr-final.regaloscocowavecom.workers.dev/pedidos/"  # dirección pública de tus pedidos
 IMG, AUD, VID = {".jpg", ".jpeg", ".png", ".webp", ".gif"}, {".mp3", ".m4a", ".wav", ".ogg", ".aac"}, {".mp4", ".webm", ".mov", ".m4v"}
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 400 * 1024 * 1024
