@@ -1120,18 +1120,8 @@
         else if (e.key === 'ArrowRight') { lbIdx++; renderLightbox(); }
       });
 
-      var actual = null, pistas = [], ytCola = [], ytPedido = false, silenciado = false;
-      function cargarYT(cb) {
-        if (window.YT && YT.Player) { cb(false); return; }
-        ytCola.push(cb);
-        if (ytPedido) return; ytPedido = true;
-        var prev = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = function () { if (prev) { try { prev(); } catch (_) { } } ytCola.splice(0).forEach(function (f) { f(false); }); };
-        var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true;
-        s.onerror = function () { ytPedido = false; ytCola.splice(0).forEach(function (f) { f(true); }); };
-        document.head.appendChild(s);
-      }
-      cargarYT(function () { });
+      var actual = null, pistas = [], silenciado = false;
+      var audioEl = new Audio(); audioEl.preload = 'none'; audioEl.setAttribute('playsinline', '');
 
       function centrarCancion(li) {
         var c = $('songs');
@@ -1156,106 +1146,44 @@
         p.btn.textContent = on ? '❚❚' : '▶';
         if (actual === p) syncFP(p, on);
       }
-      function reloj(p, on) {
-        clearInterval(p.timer);
-        if (on) p.timer = setInterval(function () {
-          try {
-            var d = p.player.getDuration();
-            if (d) {
-              var pct = (100 * p.player.getCurrentTime() / d) + '%';
-              p.bar.style.width = pct;
-              if (actual === p) $('fpBar').style.width = pct;
-            }
-          } catch (_) { }
-        }, 500);
+      function pintarBarra(p) {
+        if (!audioEl.duration || !isFinite(audioEl.duration)) return;
+        var pct = (100 * audioEl.currentTime / audioEl.duration) + '%';
+        p.bar.style.width = pct;
+        if (actual === p) $('fpBar').style.width = pct;
       }
-      function mostrarErrorYT(p, msg) {
-        p.err.textContent = msg + ' ';
-        if (p.id) {
-          var a = document.createElement('a');
-          a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(p.id);
-          a.target = '_blank'; a.rel = 'noopener noreferrer';
-          a.style.color = 'inherit';
-          a.textContent = 'Abrir en YouTube';
-          p.err.appendChild(a);
-        }
-      }
-      function parar(p) {
-        clearTimeout(p.autoCheck);
-        ui(p, false); reloj(p, false);
-        if (p.player && p.player.pauseVideo) { try { p.player.pauseVideo(); } catch (_) { } }
-      }
-      function aplicarSilencio(player) {
-        if (!player) return;
-        try { if (silenciado && player.mute) player.mute(); else if (!silenciado && player.unMute) player.unMute(); } catch (_) { }
-      }
+      function parar(p) { ui(p, false); if (actual === p) audioEl.pause(); }
       function reproducir(p) {
         if (!p) return;
-        if (actual && actual !== p) {
-          actual.li.classList.remove('active');
-          parar(actual);
-        }
+        if (actual && actual !== p) { actual.li.classList.remove('active'); ui(actual, false); actual.bar.style.width = '0'; }
         actual = p;
         p.li.classList.add('active');
+        p.err.textContent = '';
+        if (!p.audio) { ui(p, false); p.err.textContent = 'Esta canción aún no tiene archivo de audio.'; return; }
+        if (audioEl._p !== p) { audioEl._p = p; audioEl.src = p.audio; }
+        audioEl.muted = silenciado;
         $('fpBar').style.width = p.bar.style.width || '0';
         ui(p, true);
-        p.err.textContent = '';
-        if (!p.id) return;
-        p.box.classList.add('on');
-        if (p.player) {
-          aplicarSilencio(p.player);
-          try { p.player.playVideo(); } catch (_) { }
-          return;
-        }
-        if (p.cargando) return; p.cargando = true;
-        cargarYT(function (fallo) {
-          p.cargando = false;
-          if (fallo || !(window.YT && YT.Player)) { ui(p, false); p.err.textContent = 'No se pudo cargar YouTube. Revisa tu conexión.'; return; }
-          p.player = new YT.Player(p.slot, {
-            videoId: p.id, width: '100%', height: '200',
-            playerVars: { playsinline: 1, rel: 0, autoplay: 1, modestbranding: 1 },
-            events: {
-              onReady: function (e) {
-                aplicarSilencio(e.target);
-                if (actual === p) {
-                  try { e.target.playVideo(); } catch (_) { }
-                  clearTimeout(p.autoCheck);
-                  p.autoCheck = setTimeout(function () {
-                    if (actual !== p || !p.player || !p.player.getPlayerState) return;
-                    try {
-                      var st = p.player.getPlayerState();
-                      if (st !== 1 && st !== 3) ui(p, false);
-                    } catch (_) { }
-                  }, 2200);
-                }
-              },
-              onStateChange: function (e) {
-                if (e.data === 1) {
-                  clearTimeout(p.autoCheck);
-                  if (actual && actual !== p) { actual.li.classList.remove('active'); parar(actual); }
-                  actual = p; p.li.classList.add('active'); ui(p, true); reloj(p, true);
-                } else if (e.data === 2) {
-                  ui(p, false); reloj(p, false);
-                } else if (e.data === 0) {
-                  ui(p, false); reloj(p, false); p.bar.style.width = '0';
-                  if (actual === p) $('fpBar').style.width = '0';
-                  var n = pistas[pistas.indexOf(p) + 1];
-                  if (n) { centrarCancion(n.li); reproducir(n); }
-                }
-              },
-              onError: function () {
-                clearTimeout(p.autoCheck);
-                ui(p, false); reloj(p, false);
-                var msg = location.protocol === 'file:'
-                  ? 'Para reproducir aquí abre el proyecto desde un servidor web o GitHub Pages.'
-                  : 'Este video no se puede reproducir aquí.';
-                mostrarErrorYT(p, msg);
-              }
-            }
-          });
-        });
+        var pr = audioEl.play();
+        if (pr && pr.catch) pr.catch(function () { ui(p, false); p.err.textContent = 'No se pudo reproducir este audio.'; });
       }
-      function alternar(p) { if (actual === p && p.disc.classList.contains('play')) parar(p); else reproducir(p); }
+      audioEl.addEventListener('timeupdate', function () { if (actual) pintarBarra(actual); });
+      audioEl.addEventListener('play', function () { if (actual) ui(actual, true); });
+      audioEl.addEventListener('pause', function () { if (actual && !audioEl.ended) ui(actual, false); });
+      audioEl.addEventListener('ended', function () {
+        if (!actual) return;
+        var p = actual; ui(p, false); p.bar.style.width = '0'; $('fpBar').style.width = '0';
+        var n = pistas[pistas.indexOf(p) + 1];
+        if (n) { centrarCancion(n.li); reproducir(n); }
+      });
+      audioEl.addEventListener('error', function () {
+        if (!actual) return;
+        ui(actual, false);
+        actual.err.textContent = location.protocol === 'file:'
+          ? 'Para reproducir aquí abre el proyecto desde un servidor web o GitHub Pages.'
+          : 'No se pudo cargar el audio. Revisa que el archivo MP3 exista.';
+      });
+      function alternar(p) { if (actual === p && !audioEl.paused) parar(p); else reproducir(p); }
 
       CONFIG.canciones.forEach(function (s) {
         var foto = s.foto || CONFIG.fotoCanciones;
@@ -1264,11 +1192,10 @@
           (foto ? '<img alt="" src="' + foto + '">' : '') + '</span></button>' +
           '<div class="info"><b>' + esc(s.titulo) + '</b><small>' + esc(s.artista) + '</small><div class="prog"><i></i></div></div>' +
           '<button class="pp" type="button" aria-label="Reproducir o pausar ' + esc(s.titulo) + '">▶</button>' +
-          '<div class="ytbox"><div class="ytslot"></div></div><div class="yterr" role="status"></div>';
-        var id = /^[A-Za-z0-9_-]{11}$/.test(s.youtube || '') ? s.youtube : '';
+          '<div class="yterr" role="status"></div>';
         var p = {
-          li: li, id: id, titulo: s.titulo || 'Canción', foto: foto || '', disc: li.querySelector('.disc'), btn: li.querySelector('.pp'), bar: li.querySelector('.prog i'),
-          box: li.querySelector('.ytbox'), slot: li.querySelector('.ytslot'), err: li.querySelector('.yterr'), player: null, timer: 0, autoCheck: 0, cargando: false
+          li: li, audio: s.audio || '', titulo: s.titulo || 'Canción', foto: foto || '', disc: li.querySelector('.disc'), btn: li.querySelector('.pp'),
+          bar: li.querySelector('.prog i'), err: li.querySelector('.yterr')
         };
         pistas.push(p);
         p.disc.addEventListener('click', function () { alternar(p); });
@@ -1303,7 +1230,7 @@
         silenciado = !silenciado;
         $('fpMute').innerHTML = silenciado ? ICON_VOL_OFF : ICON_VOL_ON;
         $('fpMute').classList.toggle('muted', silenciado);
-        if (actual && actual.player) aplicarSilencio(actual.player);
+        audioEl.muted = silenciado;
       });
       $('fpJump').addEventListener('click', function () {
         $('songtitle').scrollIntoView({ behavior: 'smooth', block: 'start' });

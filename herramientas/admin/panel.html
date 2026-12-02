@@ -111,7 +111,7 @@
       </section>
 
       <section data-k="cancion" class="section"><h2>Canción principal</h2><div id="c0"></div></section>
-      <section data-k="canciones" class="section"><h2>Canciones</h2><div data-k="tituloCanciones"><label for="tituloCanciones">Título de la sección de canciones</label><input id="tituloCanciones" name="tituloCanciones" placeholder="Nuestras canciones"></div><p class="ayuda">Puedes conservar las canciones de ejemplo o agregar hasta 5 canciones personalizadas con enlace de YouTube.</p><div id="extras"></div><button type="button" id="mas-extra" style="margin-top:10px">+ Agregar canción</button></section>
+      <section data-k="canciones" class="section"><h2>Canciones</h2><div data-k="tituloCanciones"><label for="tituloCanciones">Título de la sección de canciones</label><input id="tituloCanciones" name="tituloCanciones" placeholder="Nuestras canciones"></div><p class="ayuda">Agrega hasta 10 canciones: sube el archivo MP3 de cada una y, si quieres, su portada.</p><div id="extras"></div><button type="button" id="mas-extra" style="margin-top:10px">+ Agregar canción</button></section>
       <section data-k="nota_de_voz" class="section"><h2>Nota de voz</h2><input type="file" name="voz" accept="audio/*"></section>
       <section data-k="linea_tiempo" class="section"><h2>Línea de tiempo</h2><div id="tl"></div><button type="button" id="mas-tl" style="margin-top:10px">+ Agregar momento</button></section>
       <section data-k="carta" class="section"><h2>Carta</h2><textarea name="carta" style="min-height:160px" placeholder="Escribe aquí la carta personalizada"></textarea></section>
@@ -179,7 +179,7 @@ function pintarFotos(){
   fotos.forEach((f,i)=>{const esV=f.file.type.startsWith("video/"),url=URL.createObjectURL(f.file);const it=el(`<div class="item">${esV?`<video src="${url}" muted></video>`:`<img src="${url}" alt="">`}<input placeholder="Frase para ${esV?"este video":"esta foto"} (opcional)"><button type="button" class="x" aria-label="Quitar">✕</button></div>`);const inp=it.querySelector("input");inp.value=f.texto;inp.oninput=()=>f.texto=inp.value;it.querySelector("button").onclick=()=>{fotos.splice(i,1);pintarFotos();};c.append(it);});
 }
 $("#archivos").onchange=e=>{[...e.target.files].forEach(file=>fotos.push({file,texto:""}));e.target.value="";pintarFotos();};
-$("#mas-extra").onclick=()=>{if(nExtra>=5)return;nExtra++;const b=el(`<div class="caja"><b>Canción adicional ${nExtra}</b></div>`);b.append(el(bloqueCancion("extra"+nExtra+"_")));$("#extras").append(b);if(nExtra>=5)$("#mas-extra").hidden=true;};
+$("#mas-extra").onclick=()=>{if(nExtra>=10)return;nExtra++;const b=el(`<div class="caja"><b>Canción adicional ${nExtra}</b></div>`);b.append(el(bloqueCancion("extra"+nExtra+"_")));$("#extras").append(b);if(nExtra>=10)$("#mas-extra").hidden=true;};
 $("#mas-tl").onclick=()=>$("#tl").append(el(`<div class="item"><input type="date" name="tl_fecha" style="max-width:170px"><input name="tl_texto" placeholder="Lo que pasó ese día"><button type="button" class="x" aria-label="Quitar">✕</button></div>`));
 $("#tl").onclick=e=>{if(e.target.classList.contains("x"))e.target.closest(".item").remove();};
 

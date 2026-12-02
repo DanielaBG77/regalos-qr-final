@@ -98,7 +98,7 @@ def crear():
         # Copiar también los recursos estáticos de la plantilla (fotos, portadas, etc.).
         # datos.json se genera de nuevo con la personalización del pedido.
         # Amor conserva sus fotos y discos de base; las demás plantillas no arrastran su contenido de ejemplo.
-        ignorar = ["datos.json"] if pid == "amor" else ["datos.json", "fotos", "audio", "videos", "discos"]
+        ignorar = ["datos.json", "fotos", "audio", "videos", "discos"]
         shutil.copytree(carpeta_plantilla, ROOT / carpeta, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns(*ignorar))
         d = {k: v for k, v in base.items() if k != "demo"}
@@ -131,22 +131,10 @@ def crear():
             d["fotos"] = fotos
         if "cancion" in base: d["cancion"] = cancion(f, fl, "cancion_", carpeta)
         if "canciones" in base:
-            extras = [c for c in (cancion(f, fl, f"extra{i}_", carpeta) for i in range(1, 6)) if c]
-            # La plantilla Amor usa enlaces de YouTube y portadas por canción.
-            # Si no se agregan canciones nuevas, conserva la lista de ejemplo/base.
-            if extras:
-                canciones = []
-                for c in extras:
-                    enlace = (c.get("enlace") or "").strip()
-                    match = re.search(r"(?:youtu\\.be/|youtube\\.com/(?:watch\\?v=|embed/|shorts/))([A-Za-z0-9_-]{11})", enlace)
-                    youtube = match.group(1) if match else (enlace if re.fullmatch(r"[A-Za-z0-9_-]{11}", enlace) else "")
-                    canciones.append({
-                        "titulo": c.get("titulo", ""),
-                        "artista": c.get("artista", ""),
-                        "youtube": youtube,
-                        "foto": c.get("portada") or base.get("fotoCanciones", "")
-                    })
-                d["canciones"] = canciones
+            # La plantilla Amor reproduce archivos MP3 (sin YouTube): cada canción lleva su audio y, si se sube, su portada.
+            extras = [c for c in (cancion(f, fl, f"extra{i}_", carpeta) for i in range(1, 11)) if c and c.get("audio")]
+            d["canciones"] = [{"titulo": c.get("titulo") or "Canción", "artista": c.get("artista", ""), "audio": c["audio"],
+                               "foto": c.get("portada") or base.get("fotoCanciones", "")} for c in extras]
         if "nota_de_voz" in base:
             v = fl.get("voz")
             d["nota_de_voz"] = guardar_archivo(v, carpeta, "audio", "voz", AUD) if v and v.filename else ""
