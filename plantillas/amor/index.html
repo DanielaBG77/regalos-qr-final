@@ -1075,8 +1075,10 @@
           } else if (count > 1) {
             dotsEl.textContent = (k + 1) + ' / ' + count;
           }
-          if (prevBtn) { prevBtn.style.opacity = track.scrollLeft <= 4 ? '.35' : '1'; prevBtn.disabled = track.scrollLeft <= 4; }
-          if (nextBtn) { nextBtn.style.opacity = track.scrollLeft >= max - 4 ? '.35' : '1'; nextBtn.disabled = track.scrollLeft >= max - 4; }
+          /* Si todo cabe en pantalla no hay nada que deslizar: se ocultan las flechas en vez de dejarlas apagadas. */
+          var hayMas = max > 4;
+          if (prevBtn) { prevBtn.style.display = hayMas ? '' : 'none'; prevBtn.style.opacity = track.scrollLeft <= 4 ? '.35' : '1'; prevBtn.disabled = track.scrollLeft <= 4; }
+          if (nextBtn) { nextBtn.style.display = hayMas ? '' : 'none'; nextBtn.style.opacity = track.scrollLeft >= max - 4 ? '.35' : '1'; nextBtn.disabled = track.scrollLeft >= max - 4; }
         }
         function stepBy(dir) {
           var first = track.children[0];

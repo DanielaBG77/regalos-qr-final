@@ -73,15 +73,45 @@
     },
     {
       "titulo": "Canción de ejemplo 2",
-      "artista": "Se sube desde el panel",
+      "artista": "Aquí va la canción del cliente (MP3)",
       "audio": "audio/cancion2.mp3",
       "foto": "discos/02.jpg"
     },
     {
       "titulo": "Canción de ejemplo 3",
-      "artista": "Con su propia portada",
+      "artista": "Aquí va la canción del cliente (MP3)",
       "audio": "audio/cancion3.mp3",
       "foto": "discos/03.jpg"
+    },
+    {
+      "titulo": "Canción de ejemplo 4",
+      "artista": "Aquí va la canción del cliente (MP3)",
+      "audio": "audio/cancion1.mp3",
+      "foto": "discos/04.jpg"
+    },
+    {
+      "titulo": "Canción de ejemplo 5",
+      "artista": "Aquí va la canción del cliente (MP3)",
+      "audio": "audio/cancion2.mp3",
+      "foto": "discos/05.jpg"
+    },
+    {
+      "titulo": "Canción de ejemplo 6",
+      "artista": "Aquí va la canción del cliente (MP3)",
+      "audio": "audio/cancion3.mp3",
+      "foto": "discos/06.jpg"
+    },
+    {
+      "titulo": "Canción de ejemplo 7",
+      "artista": "Aquí va la canción del cliente (MP3)",
+      "audio": "audio/cancion1.mp3",
+      "foto": "discos/07.jpg"
+    },
+    {
+      "titulo": "Canción de ejemplo 8",
+      "artista": "Aquí va la canción del cliente (MP3)",
+      "audio": "audio/cancion2.mp3",
+      "foto": "discos/08.jpg"
     }
   ],
   "carta": "Mi amor,\n\nHoy celebramos un año más de esta historia, y quiero que sepas lo agradecido/a que estoy de caminar a tu lado. Cada día contigo se siente como un regalo.\n\nGracias por tu paciencia, por tu risa y por esa manera tuya de hacer que lo cotidiano se vuelva especial. Contigo aprendí que el amor se construye con detalles pequeños: un mensaje a tiempo, un abrazo en el momento justo, una canción compartida.\n\nEsta carta es un ejemplo: aquí irá el texto que escriba cada cliente para la persona que ama.\n\nFeliz aniversario. Gracias por elegirme cada día.\n\nCon todo mi amor."
